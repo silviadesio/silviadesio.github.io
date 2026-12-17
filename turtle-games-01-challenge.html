@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Turtle Games analytical deep dive — Business Challenge."/>
+<title>Turtle Games — Business Challenge | Silvia De Sio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><link href="turtle-games.css" rel="stylesheet"/>
+<style>
+html{scroll-behavior:smooth}
+.single-deep-hero{max-width:1180px;margin:0 auto;padding:44px 5% 28px}
+.single-deep-hero .eyebrow{color:var(--coral);margin:30px 0 12px}
+.single-deep-hero h1{font:600 clamp(38px,4.4vw,60px)/1.08 'Playfair Display',serif;color:var(--cream);margin:0 0 12px}
+.single-deep-hero>p:last-child{max-width:780px;color:rgba(245,238,227,.78);font-size:16px;line-height:1.65}
+.single-deep-content{max-width:1180px;margin:0 auto;padding:0 5% 45px}
+.single-deep-content .case-section{margin-top:0}
+.deep-page-nav{max-width:1180px;margin:20px auto 65px;padding:20px 5%;border-top:1px solid rgba(211,177,105,.35);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.deep-page-nav a{color:#e6c77f;text-decoration:none;font:500 12px 'DM Mono',monospace}
+.deep-page-nav a:hover{color:var(--coral)}
+@media(max-width:700px){.single-deep-hero{padding-top:30px}.deep-page-nav{margin-bottom:40px}}
+</style>
+</head>
+<body class="case-study-page" id="top">
+<header class="topbar"><a class="brand" href="index.html#home">Silvia De Sio</a><nav aria-label="Main navigation"><a data-i18n="navHome" href="index.html#home">Home</a><a data-i18n="navAbout" href="index.html#about">About</a><a class="active" data-i18n="navProjects" href="index.html#projects">Projects</a><a data-i18n="navContact" href="index.html#contact">Contacts</a></nav><div class="language"><button class="active" data-lang="en">EN</button><span>|</span><button data-lang="it">IT</button></div></header>
+<main>
+<section class="single-deep-hero">
+      <a class="back-link" href="turtle-games-overview.html" data-en="← Analytical overview" data-it="← Panoramica del percorso">← Analytical overview</a>
+      <p class="eyebrow" data-en="ANALYTICAL DEEP DIVE · 01 / 06" data-it="APPROFONDIMENTO ANALITICO · 01 / 06">ANALYTICAL DEEP DIVE · 01 / 06</p>
+      <h1 data-page-en="Business Challenge" data-page-it="Sfida aziendale">Business Challenge</h1>
+      <p data-page-en="La richiesta aziendale e il perimetro dell’analisi" data-page-it="The business request and the scope of the analysis">La richiesta aziendale e il perimetro dell’analisi</p>
+    </section>
+<div class="single-deep-content"><section class="case-section challenge-grid" data-step="01" id="challenge"><div><p class="eyebrow" data-i18n="challengeEyebrow">THE BUSINESS QUESTION</p><h2 data-i18n="challengeTitle" data-step="01">How can customer behaviour inform better engagement decisions?</h2></div><div><p data-i18n="challengeBody">Turtle Games wanted to improve overall sales performance by understanding customer trends. The analysis focused on loyalty-point accumulation, customer segmentation and customer reviews — using the available data to identify behaviours and potential opportunities for differentiated engagement.</p><p class="scope-note" data-i18n="scopeNote"><strong class="scope-label">SCOPE &amp; DATA LIMITATIONS</strong><span class="scope-copy"> the dataset did not include transaction-level sales, customer lifetime value or campaign outcomes. The analysis therefore identifies potential opportunities; it does not measure sales uplift or prove campaign impact.</p></div><div class="section-conclusion"><h3 class="section-conclusion-title" data-i18n="mainTakeaway">Key takeaway</h3><p> The analysis can identify patterns in loyalty-point accumulation and customer behaviour, but it cannot establish which actions increase sales without transaction and campaign outcomes.</p></div></section></div>
+<dialog class="action-dialog" id="actionDialog"><button aria-label="Close" class="dialog-close">×</button><p class="eyebrow" id="dialogEyebrow">PRACTICAL EXAMPLE</p><h3 id="dialogTitle"></h3><div id="dialogBody"></div></dialog>
+<nav class="deep-page-nav" aria-label="Adjacent analytical questions"><a class="deep-page-prev" href="turtle-games-overview.html">← Analytical overview</a><a class="deep-page-next" href="turtle-games-02-data.html">Data & Exploration →</a></nav>
+</main>
+<footer><span>Silvia De Sio</span><small>DATA ANALYTICS · SCIENTIFIC THINKING · BUSINESS IMPACT</small><a data-i18n="backTop" href="#top">Back to top</a></footer>
+<script src="turtle-games.js"></script>
+<script>
+(function(){
+ const els=document.querySelectorAll('[data-page-en][data-page-it]');
+ const buttons=document.querySelectorAll('[data-lang]');
+ function sync(){
+  let lang=document.documentElement.lang==='it'?'it':'en';
+  els.forEach(el=>el.textContent=el.getAttribute('data-page-'+lang));
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));
+ sync();
+})();
+</script>
+</body></html>

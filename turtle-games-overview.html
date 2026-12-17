@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Turtle Games customer analytics — an overview of the analytical questions, findings and deep dives."/>
+<title>Turtle Games — Analytical Overview | Silvia De Sio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="turtle-games.css" rel="stylesheet"/>
+<link href="turtle-overview.css" rel="stylesheet"/>
+</head>
+<body class="case-study-page overview-page">
+<header class="topbar">
+  <a class="brand" href="index.html#home">Silvia De Sio</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#home" data-en="Home" data-it="Home">Home</a>
+    <a href="index.html#about" data-en="About" data-it="Chi sono">About</a>
+    <a class="active" href="index.html#projects" data-en="Projects" data-it="Progetti">Projects</a>
+    <a href="index.html#contact" data-en="Contacts" data-it="Contatti">Contacts</a>
+  </nav>
+  <div class="language"><button class="active" data-lang="en">EN</button><span>|</span><button data-lang="it">IT</button></div>
+</header>
+<main>
+<section class="overview-hero">
+  <div class="overview-hero-copy">
+    <a class="back-link" href="index.html#projects" data-en="← All projects" data-it="← Tutti i progetti">← All projects</a>
+    <p class="eyebrow" data-en="CUSTOMER ANALYTICS · PROJECT OVERVIEW" data-it="CUSTOMER ANALYTICS · PANORAMICA DEL PROGETTO">CUSTOMER ANALYTICS · PROJECT OVERVIEW</p>
+    <h1 data-en="What customer data reveals about loyalty, segments and reviews" data-it="Che cosa rivelano i dati su fedeltà, segmenti e recensioni">What customer data reveals about loyalty, segments and reviews</h1>
+    <p class="overview-lead" data-en="A guided view of the analytical journey: the questions that shaped the work, the findings that emerged and the deeper evidence behind each conclusion." data-it="Una lettura guidata del percorso analitico: le domande che hanno orientato il lavoro, i risultati emersi e le evidenze che sostengono ogni conclusione.">A guided view of the analytical journey: the questions that shaped the work, the findings that emerged and the deeper evidence behind each conclusion.</p>
+    <div class="journey-sequence" aria-label="Questions, findings, evidence">
+      <span data-en="QUESTIONS" data-it="DOMANDE">QUESTIONS</span><i>→</i>
+      <span data-en="FINDINGS" data-it="RISULTATI">FINDINGS</span><i>→</i>
+      <span data-en="EVIDENCE" data-it="EVIDENZE">EVIDENCE</span>
+    </div>
+  </div>
+  <aside class="overview-stats" aria-label="Project at a glance">
+    <div><span data-en="CUSTOMER RECORDS" data-it="RECORD CLIENTE">CUSTOMER RECORDS</span><strong>2,000</strong></div>
+    <div><span data-en="CUSTOMER SEGMENTS" data-it="SEGMENTI DI CLIENTELA">CUSTOMER SEGMENTS</span><strong>5</strong></div>
+    <div><span data-en="ANALYTICAL APPROACH" data-it="APPROCCIO ANALITICO">ANALYTICAL APPROACH</span><strong>EDA · ML · NLP</strong></div>
+  </aside>
+</section>
+
+<section class="journey-section" aria-labelledby="journey-title">
+  <div class="journey-heading">
+    <div>
+      <p class="eyebrow" data-en="THE ANALYTICAL JOURNEY" data-it="IL PERCORSO ANALITICO">THE ANALYTICAL JOURNEY</p>
+      <h2 id="journey-title" data-en="Six questions, six findings" data-it="Sei domande, sei risultati">Six questions, six findings</h2>
+    </div>
+    <p data-en="Select any question to open its analytical deep dive" data-it="Seleziona una domanda per aprire il relativo approfondimento analitico">Select any question to open its analytical deep dive</p>
+  </div>
+
+  <div class="journey-map">
+    <svg class="golden-path" viewBox="0 0 1800 1450" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="goldPathGradient" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8f6a2d"/><stop offset="22%" stop-color="#f4d98a"/>
+          <stop offset="50%" stop-color="#c49a4c"/><stop offset="78%" stop-color="#f6df9b"/>
+          <stop offset="100%" stop-color="#9b7436"/>
+        </linearGradient>
+        <filter id="goldPathShadow" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+          <feOffset in="blur" dx="0" dy="5" result="offsetBlur"/>
+          <feComponentTransfer in="offsetBlur" result="shadow"><feFuncA type="linear" slope=".48"/></feComponentTransfer>
+          <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path class="gold-path-shadow" d="M760 115 C1030 115 1700 75 1700 225 S100 350 100 465 S1700 580 1700 695 S100 810 100 925 S760 1045 760 1450"/>
+      <path class="gold-path-main" d="M760 115 C1030 115 1700 75 1700 225 S100 350 100 465 S1700 580 1700 695 S100 810 100 925 S760 1045 760 1450"/>
+      <circle cx="760" cy="115" r="8"/><circle cx="1700" cy="225" r="8"/><circle cx="100" cy="465" r="8"/><circle cx="1700" cy="695" r="8"/><circle cx="100" cy="925" r="8"/>
+    </svg>
+
+    <article class="journey-step step-one">
+      <div class="question-side">
+        <span class="step-number">01</span>
+        <span class="step-label" data-en="BUSINESS CHALLENGE" data-it="ESIGENZA AZIENDALE">BUSINESS CHALLENGE</span>
+        <a class="journey-question" href="turtle-games-01-challenge.html" data-en="How do customers engage with and accumulate Loyalty Points?" data-it="Come si rapportano i clienti ai Loyalty Points e come li accumulano?">How do customers engage with and accumulate Loyalty Points?</a>
+        <span class="deep-link" data-en="OPEN DEEP DIVE ↗" data-it="APRI APPROFONDIMENTO ↗">OPEN DEEP DIVE ↗</span>
+      </div>
+      <div class="takeaway-side">
+        <span class="takeaway-label" data-en="KEY TAKEAWAY" data-it="RISULTATO CHIAVE">KEY TAKEAWAY</span>
+        <p data-en="The available data reveal behavioural patterns and potential opportunities, but cannot prove which actions increase sales without transaction and campaign outcomes." data-it="I dati disponibili rivelano pattern comportamentali e possibili opportunità, ma senza transazioni e risultati delle campagne non possono dimostrare quali azioni aumentino le vendite.">The available data reveal behavioural patterns and potential opportunities, but cannot prove which actions increase sales without transaction and campaign outcomes.</p>
+      </div>
+    </article>
+
+    <article class="journey-step step-two">
+      <div class="question-side">
+        <span class="step-number">02</span>
+        <span class="step-label" data-en="DATA & EXPLORATION" data-it="DATI ED ESPLORAZIONE">DATA & EXPLORATION</span>
+        <a class="journey-question" href="turtle-games-02-data.html" data-en="What do the distributions and relationships tell us about the data?" data-it="Che cosa ci dicono distribuzioni e relazioni sulla struttura dei dati?">What do the distributions and relationships tell us about the data?</a>
+        <span class="deep-link" data-en="OPEN DEEP DIVE ↗" data-it="APRI APPROFONDIMENTO ↗">OPEN DEEP DIVE ↗</span>
+      </div>
+      <div class="takeaway-side">
+        <span class="takeaway-label" data-en="KEY TAKEAWAY" data-it="RISULTATO CHIAVE">KEY TAKEAWAY</span>
+        <p data-en="Skewed distributions and visible structure in the pair plot make it important to look beyond simple assumptions of normality and linear relationships." data-it="Distribuzioni asimmetriche e strutture visibili nel pair plot suggeriscono di andare oltre le ipotesi semplici di normalità e linearità.">Skewed distributions and visible structure in the pair plot make it important to look beyond simple assumptions of normality and linear relationships.</p>
+      </div>
+    </article>
+
+    <article class="journey-step step-three">
+      <div class="question-side">
+        <span class="step-number">03</span>
+        <span class="step-label" data-en="PREDICTIVE MODELLING" data-it="MODELLAZIONE PREDITTIVA">PREDICTIVE MODELLING</span>
+        <a class="journey-question" href="turtle-games-03-models.html" data-en="Do linear models explain Loyalty Points well enough?" data-it="I modelli lineari spiegano adeguatamente i Loyalty Points?">Do linear models explain Loyalty Points well enough?</a>
+        <span class="deep-link" data-en="OPEN DEEP DIVE ↗" data-it="APRI APPROFONDIMENTO ↗">OPEN DEEP DIVE ↗</span>
+      </div>
+      <div class="takeaway-side">
+        <span class="takeaway-label" data-en="KEY TAKEAWAY" data-it="RISULTATO CHIAVE">KEY TAKEAWAY</span>
+        <p data-en="Residual diagnostics challenge the linear specification; the Decision Tree captures threshold patterns more effectively." data-it="La diagnostica dei residui mette in discussione la specificazione lineare; il Decision Tree intercetta meglio i pattern a soglia.">Residual diagnostics challenge the linear specification; the Decision Tree captures threshold patterns more effectively.</p>
+      </div>
+    </article>
+
+    <article class="journey-step step-four">
+      <div class="question-side">
+        <span class="step-number">04</span>
+        <span class="step-label" data-en="CUSTOMER SEGMENTATION" data-it="SEGMENTAZIONE CLIENTI">CUSTOMER SEGMENTATION</span>
+        <a class="journey-question" href="turtle-games-04-segments.html" data-en="Can customer patterns be translated into meaningful groups?" data-it="I pattern dei clienti possono diventare gruppi interpretabili?">Can customer patterns be translated into meaningful groups?</a>
+        <span class="deep-link" data-en="OPEN DEEP DIVE ↗" data-it="APRI APPROFONDIMENTO ↗">OPEN DEEP DIVE ↗</span>
+      </div>
+      <div class="takeaway-side">
+        <span class="takeaway-label" data-en="KEY TAKEAWAY" data-it="RISULTATO CHIAVE">KEY TAKEAWAY</span>
+        <p data-en="K-Means identifies five distinct profiles. Age, Gender and Education are then used to describe the groups, not to create them." data-it="K-Means individua cinque profili distinti. Age, Gender ed Education vengono poi utilizzate per descrivere i gruppi, non per costruirli.">K-Means identifies five distinct profiles. Age, Gender and Education are then used to describe the groups, not to create them.</p>
+      </div>
+    </article>
+
+    <article class="journey-step step-five">
+      <div class="question-side">
+        <span class="step-number">05</span>
+        <span class="step-label" data-en="CUSTOMER VOICE · NLP" data-it="VOCE DEI CLIENTI · NLP">CUSTOMER VOICE · NLP</span>
+        <a class="journey-question" href="turtle-games-05-reviews.html" data-en="What can customer reviews reveal beyond a sentiment score?" data-it="Che cosa possono rivelare le recensioni oltre il punteggio di sentiment?">What can customer reviews reveal beyond a sentiment score?</a>
+        <span class="deep-link" data-en="OPEN DEEP DIVE ↗" data-it="APRI APPROFONDIMENTO ↗">OPEN DEEP DIVE ↗</span>
+      </div>
+      <div class="takeaway-side">
+        <span class="takeaway-label" data-en="KEY TAKEAWAY" data-it="RISULTATO CHIAVE">KEY TAKEAWAY</span>
+        <p data-en="Lexicon-based scores provide a broad polarity signal; review themes and aspect-level analysis are needed to understand what customers actually discuss." data-it="I punteggi lessicali forniscono un'indicazione generale di polarità; per capire cosa discutono davvero i clienti servono analisi dei temi e degli aspetti.">Lexicon-based scores provide a broad polarity signal; review themes and aspect-level analysis are needed to understand what customers actually discuss.</p>
+      </div>
+    </article>
+
+    <article class="journey-step step-six">
+      <div class="question-side">
+        <span class="step-number">06</span>
+        <span class="step-label" data-en="BUSINESS IMPLICATIONS" data-it="IMPLICAZIONI PER IL BUSINESS">BUSINESS IMPLICATIONS</span>
+        <a class="journey-question" href="turtle-games-06-implications.html" data-en="What should the business investigate, test and measure next?" data-it="Che cosa dovrebbe approfondire, testare e misurare l'azienda?">What should the business investigate, test and measure next?</a>
+        <span class="deep-link" data-en="OPEN DEEP DIVE ↗" data-it="APRI APPROFONDIMENTO ↗">OPEN DEEP DIVE ↗</span>
+      </div>
+      <div class="takeaway-side">
+        <span class="takeaway-label" data-en="KEY TAKEAWAY" data-it="RISULTATO CHIAVE">KEY TAKEAWAY</span>
+        <p data-en="Use the five profiles to formulate differentiated engagement hypotheses, then validate them against purchases, campaign exposure and sales outcomes." data-it="Usare i cinque profili per formulare ipotesi di engagement differenziate e verificarle con acquisti, esposizione alle campagne e risultati di vendita.">Use the five profiles to formulate differentiated engagement hypotheses, then validate them against purchases, campaign exposure and sales outcomes.</p>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="overview-footer">
+  <p data-en="The overview shows the reasoning. The deep dive provides the evidence." data-it="La panoramica mostra il ragionamento. Il deep dive presenta le evidenze.">The overview shows the reasoning. The deep dive provides the evidence.</p>
+  <a href="turtle-games.html" data-en="Explore the full analytical deep dive ↗" data-it="Esplora l'approfondimento analitico completo ↗">Explore the full analytical deep dive ↗</a>
+</section>
+</main>
+<script src="turtle-overview.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Turtle Games analytical deep dive — Data & Exploration."/>
+<title>Turtle Games — Data & Exploration | Silvia De Sio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><link href="turtle-games.css" rel="stylesheet"/>
+<style>
+html{scroll-behavior:smooth}
+.single-deep-hero{max-width:1180px;margin:0 auto;padding:44px 5% 28px}
+.single-deep-hero .eyebrow{color:var(--coral);margin:30px 0 12px}
+.single-deep-hero h1{font:600 clamp(38px,4.4vw,60px)/1.08 'Playfair Display',serif;color:var(--cream);margin:0 0 12px}
+.single-deep-hero>p:last-child{max-width:780px;color:rgba(245,238,227,.78);font-size:16px;line-height:1.65}
+.single-deep-content{max-width:1180px;margin:0 auto;padding:0 5% 45px}
+.single-deep-content .case-section{margin-top:0}
+.deep-page-nav{max-width:1180px;margin:20px auto 65px;padding:20px 5%;border-top:1px solid rgba(211,177,105,.35);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.deep-page-nav a{color:#e6c77f;text-decoration:none;font:500 12px 'DM Mono',monospace}
+.deep-page-nav a:hover{color:var(--coral)}
+@media(max-width:700px){.single-deep-hero{padding-top:30px}.deep-page-nav{margin-bottom:40px}}
+</style>
+</head>
+<body class="case-study-page" id="top">
+<header class="topbar"><a class="brand" href="index.html#home">Silvia De Sio</a><nav aria-label="Main navigation"><a data-i18n="navHome" href="index.html#home">Home</a><a data-i18n="navAbout" href="index.html#about">About</a><a class="active" data-i18n="navProjects" href="index.html#projects">Projects</a><a data-i18n="navContact" href="index.html#contact">Contacts</a></nav><div class="language"><button class="active" data-lang="en">EN</button><span>|</span><button data-lang="it">IT</button></div></header>
+<main>
+<section class="single-deep-hero">
+      <a class="back-link" href="turtle-games-overview.html" data-en="← Analytical overview" data-it="← Panoramica del percorso">← Analytical overview</a>
+      <p class="eyebrow" data-en="ANALYTICAL DEEP DIVE · 02 / 06" data-it="APPROFONDIMENTO ANALITICO · 02 / 06">ANALYTICAL DEEP DIVE · 02 / 06</p>
+      <h1 data-page-en="Data & Exploration" data-page-it="Dati ed esplorazione">Data & Exploration</h1>
+      <p data-page-en="Qualità, distribuzioni, correlazioni e struttura dei dati" data-page-it="Data quality, distributions, correlations and structure">Qualità, distribuzioni, correlazioni e struttura dei dati</p>
+    </section>
+<div class="single-deep-content"><section class="case-section" data-step="02" id="data">
+<div class="section-heading"><p class="eyebrow" data-i18n="dataEyebrow">UNDERSTAND THE DATA</p><h2 data-i18n="dataTitle" data-step="02">What can the available data legitimately tell us about Loyalty Points?</h2><p data-i18n="dataIntro">Before modelling, the data are assessed through distributions, correlations and joint patterns. This establishes which indicators can be explored, which are only proxies, and which variables should move forward.</p></div>
+<div class="data-grid">
+<div class="data-card"><span class="micro-label" data-i18n="datasetLabel">SOURCE DATASET</span><strong>2,000 × 11</strong><p data-i18n="datasetText">Customer records and attributes, including remuneration, spending score, loyalty points and review text.</p></div>
+<div class="data-card"><span class="micro-label" data-i18n="qualityLabel">BASIC DATA QUALITY</span><strong data-i18n="qualityValue">Good at source</strong><p data-i18n="qualityText">All 11 source fields were populated in the initial check. Eighteen duplicate Review–Summary pairs were later removed for the text analysis.</p></div>
+<div class="data-card"><span class="micro-label" data-i18n="proxyLabel">IMPORTANT PROXIES</span><strong data-i18n="proxyValue">Indicators, not outcomes</strong><p data-i18n="proxyText">Spending Score indicates spending behaviour; remuneration indicates financial capacity; Loyalty Points indicate points accumulation, not revenue or full customer loyalty.</p></div>
+</div>
+<div class="research-intro"><h3 data-i18n="edaQuestion">What do the distributions show about the shape of the data?</h3><p data-i18n="edaQuestionBody">The sequence moves from individual distributions, to linear associations with Loyalty Points, and finally to the joint structure of Remuneration and Spending Score — the two dimensions later used for customer segmentation.</p></div>
+<div class="research-figure-grid">
+<figure class="research-figure wide"><div class="figure-kicker" data-i18n="distributionKicker">DISTRIBUTIONS</div><h3 data-i18n="distributionTitle">The distributions reveal skewness and different customer profiles</h3><p class="figure-question" data-i18n="distributionQuestion"><strong>Question.</strong> What do the frequencies and shapes tell us about concentration, skewness and possible normality?</p><img alt="Six-panel distribution chart for gender, age, education, loyalty points, spending score and remuneration" class="chart-white" src="assets/trimmed/eda-variable-distributions.png" style=""/><figcaption data-i18n="distributionCaption">Customer counts across the available demographic and numeric variables. The Loyalty Points distribution is visibly right-skewed, with a smaller group accumulating substantially more points.</figcaption><p class="figure-conclusion conclusion-emphasis" data-i18n="distributionConclusion"> Loyalty Points are strongly right-skewed (mean 1,578; median 1,276; range 25–6,847). Spending Score is centred around 50, while remuneration spans a broad range. Education categories are displayed in the intended order: Basic, Diploma, Postgraduate, PhD, Graduate.</p></figure>
+<figure class="research-figure"><div class="figure-kicker" data-i18n="correlationKicker">CORRELATION</div><h3 data-i18n="correlationTitle">The correlation matrix highlights the strongest links with Loyalty Points</h3><p class="figure-question" data-i18n="correlationQuestion"><strong>Question.</strong> Which associations with Loyalty Points are strongest, and are the candidate predictors strongly correlated with one another?</p><div class="correlation-result-layout"><div class="correlation-heatmap-media"><img alt="Pearson correlation heatmap for age, remuneration, spending score and loyalty points" class="chart-white" src="assets/trimmed/eda-correlation-heatmap.png" style=""/><p class="correlation-caption" data-i18n="correlationCaption">Pearson correlation coefficients across the four numeric variables retained for the regression analysis.</p></div><div class="correlation-findings"><div class="correlation-finding positive"><strong>0.67</strong><span>Spending Score</span><p>Strongest positive association with Loyalty Points</p></div><div class="correlation-finding positive"><strong>0.62</strong><span>Remuneration</span><p>Second strongest positive association with Loyalty Points</p></div><div class="correlation-finding negative"><strong>−0.04</strong><span>Age</span><p>Negligible linear association with Loyalty Points</p></div><div class="correlation-finding neutral"><strong>0.01</strong><span>Remuneration × Spending Score</span><p>The two selected predictors are almost uncorrelated</p></div></div></div><p class="figure-conclusion correlation-conclusion conclusion-emphasis" data-i18n="correlationConclusion"> Spending Score and Remuneration emerge as the strongest linear signals associated with Loyalty Points. Their mutual correlation is approximately 0.01, suggesting that they contribute distinct information.</p></figure>
+<figure class="research-figure"><div class="figure-kicker" data-i18n="pairplotKicker">JOINT DISTRIBUTION</div><h3 data-i18n="pairplotTitle">The pair plot reveals distinct customer patterns in Remuneration and Spending Score</h3><p class="figure-question" data-i18n="pairplotQuestion"><strong>Question.</strong> Do these two variables form one uniform customer cloud, or do their joint and marginal distributions suggest distinct groups?</p><img alt="Pair plot of remuneration and spending score with marginal distributions" class="chart-white" src="assets/trimmed/eda-pairplot.png" style=""/><figcaption data-i18n="pairplotCaption">Pair plot of Remuneration and Spending Score, including their marginal distributions. These are the two variables later selected to build the K-Means segments; Loyalty Points is not an axis in this plot.</figcaption><p class="figure-conclusion conclusion-emphasis" data-i18n="pairplotConclusion"> The joint distribution shows visible group structure that a single correlation coefficient cannot describe. This supports exploring customer segmentation with Remuneration and Spending Score.</p></figure></div><div class="predictor-bridge"><h3>Predictor selection — what moves into the models?</h3><p>Age, Remuneration and Spending Score were retained as candidate predictors of Loyalty Points. Age was kept as a candidate to test its contribution rather than assumed useful from correlation alone; Remuneration and Spending Score showed the strongest positive linear associations. Gender and Education were reserved for descriptive profiling after clustering.</p></div>
+<details class="technical-details"><summary data-i18n="dataDetails">Explore data preparation and interpretation</summary><div class="details-body"><p data-i18n="dataDetailBody">Separate analytical datasets were prepared for the different tasks. Regression used Age, Remuneration, Spending Score and Loyalty Points. K-Means used only standardised Remuneration and Spending Score. Gender and Education were brought back later to profile the resulting clusters, not to create them.</p><p data-i18n="proxyCaveat">The observed associations do not establish causality. The available variables are proxies and should not be presented as direct measures of purchases or profitability.</p></div></details>
+<div class="section-conclusion"><h3 class="section-conclusion-title" data-i18n="mainTakeaway">Key takeaway</h3><p> Spending Score and Remuneration have the strongest positive linear associations with Loyalty Points (r = 0.67 and r = 0.62). Age is retained as a candidate to test, not because the heatmap suggests a strong association. Remuneration and Spending Score also show distinct joint structure for the later segmentation.</p></div></section></div>
+<dialog class="action-dialog" id="actionDialog"><button aria-label="Close" class="dialog-close">×</button><p class="eyebrow" id="dialogEyebrow">PRACTICAL EXAMPLE</p><h3 id="dialogTitle"></h3><div id="dialogBody"></div></dialog>
+<nav class="deep-page-nav" aria-label="Adjacent analytical questions"><a class="deep-page-prev" href="turtle-games-01-challenge.html">← Business Challenge</a><a class="deep-page-next" href="turtle-games-03-models.html">Predictive Modelling →</a></nav>
+</main>
+<footer><span>Silvia De Sio</span><small>DATA ANALYTICS · SCIENTIFIC THINKING · BUSINESS IMPACT</small><a data-i18n="backTop" href="#top">Back to top</a></footer>
+<script src="turtle-games.js"></script>
+<script>
+(function(){
+ const els=document.querySelectorAll('[data-page-en][data-page-it]');
+ const buttons=document.querySelectorAll('[data-lang]');
+ function sync(){
+  let lang=document.documentElement.lang==='it'?'it':'en';
+  els.forEach(el=>el.textContent=el.getAttribute('data-page-'+lang));
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));
+ sync();
+})();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+/* Dashboards case study — additions on top of turtle-case.css + industrial.css */
+.dash-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.dash-cta-note{font-size:14.5px;line-height:1.5;color:var(--text-2)}
+.dash-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.dash-shots .card{grid-row:auto;display:block;padding:14px 14px 18px}
+.dash-shots .dash-main{grid-column:1/-1}
+.dash-shots img{display:block;width:100%;height:auto;border-radius:3px;border:1px solid var(--card-line)}
+.dash-shots figcaption{padding:0 6px}
+#rules .example td:nth-child(2){color:var(--text-2)}
+#architecture .grid-3.findings,#next .grid-3.findings{margin-top:var(--gap)}
+#next .takeaway-cards{margin-top:var(--gap)}
+@media (max-width:760px){.dash-shots{grid-template-columns:1fr}}
+@media (max-width:760px){.example.keep3 th:nth-child(3),.example.keep3 td:nth-child(3){display:table-cell}.example.keep3 .res{white-space:normal;font-size:14px}}

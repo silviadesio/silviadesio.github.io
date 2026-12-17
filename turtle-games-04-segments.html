@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Turtle Games analytical deep dive — Customer Segmentation."/>
+<title>Turtle Games — Customer Segmentation | Silvia De Sio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><link href="turtle-games.css" rel="stylesheet"/>
+<style>
+html{scroll-behavior:smooth}
+.single-deep-hero{max-width:1180px;margin:0 auto;padding:44px 5% 28px}
+.single-deep-hero .eyebrow{color:var(--coral);margin:30px 0 12px}
+.single-deep-hero h1{font:600 clamp(38px,4.4vw,60px)/1.08 'Playfair Display',serif;color:var(--cream);margin:0 0 12px}
+.single-deep-hero>p:last-child{max-width:780px;color:rgba(245,238,227,.78);font-size:16px;line-height:1.65}
+.single-deep-content{max-width:1180px;margin:0 auto;padding:0 5% 45px}
+.single-deep-content .case-section{margin-top:0}
+.deep-page-nav{max-width:1180px;margin:20px auto 65px;padding:20px 5%;border-top:1px solid rgba(211,177,105,.35);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.deep-page-nav a{color:#e6c77f;text-decoration:none;font:500 12px 'DM Mono',monospace}
+.deep-page-nav a:hover{color:var(--coral)}
+@media(max-width:700px){.single-deep-hero{padding-top:30px}.deep-page-nav{margin-bottom:40px}}
+</style>
+</head>
+<body class="case-study-page" id="top">
+<header class="topbar"><a class="brand" href="index.html#home">Silvia De Sio</a><nav aria-label="Main navigation"><a data-i18n="navHome" href="index.html#home">Home</a><a data-i18n="navAbout" href="index.html#about">About</a><a class="active" data-i18n="navProjects" href="index.html#projects">Projects</a><a data-i18n="navContact" href="index.html#contact">Contacts</a></nav><div class="language"><button class="active" data-lang="en">EN</button><span>|</span><button data-lang="it">IT</button></div></header>
+<main>
+<section class="single-deep-hero">
+      <a class="back-link" href="turtle-games-overview.html" data-en="← Analytical overview" data-it="← Panoramica del percorso">← Analytical overview</a>
+      <p class="eyebrow" data-en="ANALYTICAL DEEP DIVE · 04 / 06" data-it="APPROFONDIMENTO ANALITICO · 04 / 06">ANALYTICAL DEEP DIVE · 04 / 06</p>
+      <h1 data-page-en="Customer Segmentation" data-page-it="Segmentazione clienti">Customer Segmentation</h1>
+      <p data-page-en="La soluzione K-Means e i cinque profili cliente" data-page-it="The K-Means solution and five customer profiles">La soluzione K-Means e i cinque profili cliente</p>
+    </section>
+<div class="single-deep-content"><section class="case-section segment-section" data-step="04" id="segments">
+<div class="section-heading">
+<p class="eyebrow" data-i18n="segmentsEyebrow">DISCOVER CUSTOMER GROUPS</p>
+<h2 data-i18n="segmentsTitle" data-step="04">If customers behave differently, can we describe useful segments?</h2>
+<p data-i18n="segmentsIntro">The predictive task estimates Loyalty Points. The segmentation task is different: K-Means uses standardised Remuneration and Spending Score to reveal distinct customer profiles and support differentiated engagement hypotheses.</p>
+</div><div class="method-to-cluster-bridge">
+  <span class="figure-kicker" data-i18n="methodClusterKicker">FROM PREDICTION TO PROFILING</span>
+  <h3 data-i18n="methodClusterTitle">Use the strongest behavioural dimensions to build customer groups</h3>
+  <p data-i18n="methodClusterBody">Age was tested during regression, but its contribution to predicting Loyalty Points was negligible. The final customer grouping therefore uses standardised Remuneration and Spending Score. Age, Gender and Education are brought back afterwards to describe who belongs to each cluster — not to define the clusters.</p>
+</div>
+<div class="story-block cluster-choice"><p class="story-kicker">FIRST CHOOSE THE NUMBER OF GROUPS</p>
+<h3 data-i18n="clusterSelectionTitle">The diagnostics support a five-cluster solution</h3>
+<p class="figure-question" data-i18n="elbowQuestion"><strong>Question.</strong> How many clusters offer a useful balance between compactness and separation?</p>
+<figure class="research-figure wide">
+<img alt="Elbow and Silhouette diagnostics used to compare cluster counts" class="chart-white" src="assets/trimmed/kmeans-elbow-silhouette.png" style=""/>
+<figcaption data-i18n="elbowCaption">Elbow and Silhouette diagnostics supported k = 5, with a reported silhouette score of approximately 0.60.</figcaption>
+</figure>
+<p class="figure-conclusion conclusion-emphasis" data-i18n="elbowConclusion"> The diagnostics supported k = 5, retained for its balance of separation, interpretability and practical segment descriptions.</p>
+</div>
+<div class="cluster-scatter-block">
+<h3 data-i18n="segmentMapTitle">The five customer groups</h3>
+<p class="figure-question" data-i18n="clusterChartQuestion"><strong>Question.</strong> How do customers distribute across Remuneration and Spending Score, and how does Loyalty Points vary within the groups?</p>
+<figure class="research-figure wide">
+<img alt="K-Means scatterplot showing five customer segments; marker size represents individual Loyalty Points" class="chart-white" src="assets/trimmed/kmeans-customer-segmentation.png" style=""/>
+<figcaption data-i18n="segmentChartNote">Each point represents one customer; marker size represents individual Loyalty Points. The axes show the two variables used to form the clusters.</figcaption>
+</figure>
+<div class="cluster-legend">
+<span class="legend-core">Core</span><span class="legend-premium">Premium</span><span class="legend-under">Under-Engaged</span><span class="legend-budget">Budget-Conscious</span><span class="legend-emerging">Emerging High-Value</span>
+</div>
+<p class="figure-conclusion conclusion-emphasis" data-i18n="clusterMapConclusion"> The five groups occupy recognisable combinations of financial capacity and spending behaviour. Marker size adds a third descriptive dimension: individual Loyalty Points accumulation.</p>
+</div>
+<div class="segment-main-grid">
+<div class="loyalty-index-block">
+<h3 data-i18n="loyaltyIndexTitle">Segment size and point accumulation</h3>
+<p class="figure-question" data-i18n="populationChartQuestion"><strong>Question.</strong> How does average Loyalty Points accumulation compare across segments, relative to Premium?</p>
+<figure class="research-figure">
+<img alt="Bubble chart comparing five segments by relative average Loyalty Points index and customer population share" class="chart-white" src="assets/trimmed/segment-loyalty-index-market-share.png" style=""/>
+<figcaption data-i18n="populationChartNote">Vertical position shows average Loyalty Points relative to Premium (= 100); bubble area represents mean Loyalty Points, while the labels show each segment’s share of the 2,000-customer population.</figcaption>
+</figure>
+<p class="figure-conclusion conclusion-emphasis" data-i18n="populationChartConclusion"> Premium has the highest average points accumulation by construction (index 100); Core is about 35.60, Emerging High-Value 24.37, Under-Engaged 22.86 and Budget-Conscious 6.89. This is a relative points-accumulation index, not a validated measure of customer loyalty.</p>
+</div>
+<div class="segment-profile-side">
+<div class="profile-panel">
+<h3 data-i18n="profileDetails">Segment profiles and implications</h3>
+<div class="profile-grid">
+<article class="core-profile"><h4>Core <strong class="profile-share">38.70%</strong></h4><p data-i18n="coreText">The largest group, with mid-range values across the two clustering dimensions. Engagement and relationship development may be worth exploring.</p></article><article class="premium-profile"><h4>Premium <strong class="profile-share">17.80%</strong></h4><p data-i18n="premiumText">High remuneration, high spending score and the highest average loyalty-point accumulation. Retention and recognition may be relevant priorities.</p></article><article class="under-profile"><h4>Under-Engaged <strong class="profile-share">16.50%</strong></h4><p data-i18n="underText">High remuneration but low spending score and relatively low point accumulation. This group may warrant investigation into barriers to engagement.</p></article><article class="budget-profile"><h4>Budget-Conscious <strong class="profile-share">13.55%</strong></h4><p data-i18n="budgetText">Lower remuneration and low spending score, with the lowest average loyalty points. Accessible offers may be more appropriate to explore.</p></article><article class="emerging-profile"><h4>Emerging High-Value <strong class="profile-share">13.45%</strong></h4><p data-i18n="emergingText">Lower remuneration but high spending score. Maintaining engagement and understanding their preferences may be valuable.</p></article></div>
+<p data-i18n="demographicText">Age, Gender and Education were brought back after clustering to enrich the profiles. Women form the majority overall and remain the majority within each group; Graduates are the most represented education category overall and within every group. These variables help describe the clusters, even though they were not used to create them.</p>
+</div>
+</div>
+</div>
+<div class="segment-table-donut">
+<figure class="research-figure donut-figure">
+<h3 data-i18n="segmentShareTitle">Segment composition</h3>
+<p class="figure-question" data-i18n="segmentShareQuestion"><strong>Question.</strong> What share of customers belongs to each segment?</p>
+<img alt="Donut chart showing the percentage share of the five customer segments, ordered from largest to smallest" class="chart-white" src="assets/trimmed/segment-market-share-donut.png" style=""/>
+<figcaption data-i18n="segmentShareCaption">Share of the five K-Means segments, ordered by customer population.</figcaption>
+<p class="figure-conclusion conclusion-emphasis" data-i18n="segmentShareConclusion"> Core is the largest segment (38.70%), followed by Premium (17.80%). The remaining groups each represent around 13–17% of customers.</p>
+</figure>
+<div class="segment-table-wrap">
+<h3 data-i18n="segmentTableTitle">Segment characteristics</h3>
+<table class="segment-table">
+<thead><tr><th data-i18n="thSegment">Segment</th><th data-i18n="thShare">Share</th><th data-i18n="thIncome">Mean remuneration</th><th data-i18n="thSpend">Mean spending score</th><th data-i18n="thAge">Mean age</th><th data-i18n="thPoints">Mean loyalty points</th></tr></thead>
+<tbody>
+<tr><td><span class="segment-dot core-dot"></span>Core</td><td>38.70%</td><td>44.42</td><td>49.53</td><td>42.00</td><td>1,420</td></tr>
+<tr><td><span class="segment-dot premium-dot"></span>Premium</td><td>17.80%</td><td>73.24</td><td>82.01</td><td>36.00</td><td>3,988</td></tr>
+<tr><td><span class="segment-dot under-dot"></span>Under-Engaged</td><td>16.50%</td><td>74.83</td><td>17.42</td><td>41.00</td><td>912</td></tr>
+<tr><td><span class="segment-dot budget-dot"></span>Budget-Conscious</td><td>13.55%</td><td>20.42</td><td>19.76</td><td>44.00</td><td>275</td></tr>
+<tr><td><span class="segment-dot emerging-dot"></span>Emerging High-Value</td><td>13.45%</td><td>20.35</td><td>79.42</td><td>32.00</td><td>972</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section-conclusion"><h3 class="section-conclusion-title" data-i18n="mainTakeaway">Key takeaway</h3><p> Five groups reveal distinct combinations of financial capacity and spending behaviour. Core is the largest segment (38.70%); Premium has the highest average Loyalty Points. Segment-specific actions remain hypotheses to test, not proven campaign effects.</p></div></section></div>
+<dialog class="action-dialog" id="actionDialog"><button aria-label="Close" class="dialog-close">×</button><p class="eyebrow" id="dialogEyebrow">PRACTICAL EXAMPLE</p><h3 id="dialogTitle"></h3><div id="dialogBody"></div></dialog>
+<nav class="deep-page-nav" aria-label="Adjacent analytical questions"><a class="deep-page-prev" href="turtle-games-03-models.html">← Predictive Modelling</a><a class="deep-page-next" href="turtle-games-05-reviews.html">Customer Voice & NLP →</a></nav>
+</main>
+<footer><span>Silvia De Sio</span><small>DATA ANALYTICS · SCIENTIFIC THINKING · BUSINESS IMPACT</small><a data-i18n="backTop" href="#top">Back to top</a></footer>
+<script src="turtle-games.js"></script>
+<script>
+(function(){
+ const els=document.querySelectorAll('[data-page-en][data-page-it]');
+ const buttons=document.querySelectorAll('[data-lang]');
+ function sync(){
+  let lang=document.documentElement.lang==='it'?'it':'en';
+  els.forEach(el=>el.textContent=el.getAttribute('data-page-'+lang));
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));
+ sync();
+})();
+</script>
+</body></html>

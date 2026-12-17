@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Dashboard case study — a project-governance dashboard with indicators and control rules computed in Python and visualised in JavaScript." name="description"/>
+<title>Dashboards — Project Governance | Silvia De Sio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><link href="turtle-case.css" rel="stylesheet"/><link href="industrial.css" rel="stylesheet"/><link href="dashboards.css" rel="stylesheet"/>
+</head>
+<body class="case-study-page" id="top">
+<header class="topbar"><a class="brand" href="index.html#home">Silvia De Sio</a><nav aria-label="Main navigation"><a data-i18n="navHome" href="index.html#home">Home</a><a data-i18n="navAbout" href="index.html#about">About</a><a class="active" data-i18n="navProjects" href="index.html#projects">Projects</a><a data-i18n="navContact" href="index.html#contact">Contacts</a></nav><div class="language"><button class="active" data-lang="en">EN</button><span>|</span><button data-lang="it">IT</button></div></header>
+<main>
+<section class="case-hero">
+<div class="rail">
+<p class="eyebrow" data-k="heroEyebrow">DECISION SUPPORT · DASHBOARDS</p>
+<h1 class="hero-objective" data-k="heroTitle">A project-governance dashboard,<br/>from prototype to full stack</h1>
+<div class="hero-company-context">
+<h2 data-k="heroRole">Personal project · 2026 · AI-assisted development</h2>
+<p class="hero-company" data-k="heroBody">A manager overseeing a portfolio of funded projects needs to know where to look first: which projects are close to a deadline, where spending and activities diverge, where data are missing. I defined the indicators and the control rules, built the tool with AI assistance, then reviewed and restructured the code so that every number and every alert is computed in one tested Python module.</p>
+</div>
+<p class="hero-meta"><span data-k="meta1">KPI design</span><i>·</i><span data-k="meta2">Rule-based alerts</span><i>·</i><span>Python · FastAPI</span><i>·</i><span>SQLite</span><i>·</i><span data-k="meta5">JavaScript visualisation</span><i>·</i><span data-k="meta6">Automated tests</span></p>
+<div class="dash-cta"><a class="button primary" href="dashboards/governance-demo.html" data-k="ctaDemo">Open the interactive demo →</a><span class="dash-cta-note" data-k="ctaNote">Synthetic data · interface in Italian · no login needed</span></div>
+</div>
+</section>
+
+<nav aria-label="Case study sections" class="case-nav"><div class="rail"><a data-k="navQuestion" href="#question">Question</a><a data-k="navRules" href="#rules">Indicators &amp; rules</a><a data-k="navArch" href="#architecture">Architecture</a><a data-k="navDemo" href="#demo">Demo</a><a data-k="navNext" href="#next">Next steps</a></div></nav>
+
+<section class="case-section" id="question">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="qEyebrow">THE MANAGEMENT QUESTION</p>
+<h2><span class="section-num">01</span><span data-k="qTitle">Where should a manager look first?</span></h2>
+<p class="lead" data-k="qLead">Information on funded projects is spread across accounting, procurement records and progress reports. The dashboard does not replace any of them: it brings the key indicators into one view and points to the projects that need a check — and says why.</p>
+</header>
+<ol class="cycle">
+<li><span>1</span><strong data-k="cy1T">Choose indicators</strong><p data-k="cy1">Only quantities that can be measured or derived reliably from the records.</p></li>
+<li><span>2</span><strong data-k="cy2T">Write explicit rules</strong><p data-k="cy2">Each alert is a condition with a stated threshold, not a hidden score.</p></li>
+<li><span>3</span><strong data-k="cy3T">Compute in one place</strong><p data-k="cy3">Status, alerts and assessments are calculated in Python and tested.</p></li>
+<li><span>4</span><strong data-k="cy4T">Show and explain</strong><p data-k="cy4">The interface only displays results, and every alert states the rule that fired.</p></li>
+</ol>
+<aside class="note-block"><strong data-k="discLabel">About the data</strong><p data-k="disc">All eight projects are synthetic and the tool is not connected to any real system. Thresholds are illustrative: in a real setting they would be agreed with the people who use the dashboard.</p></aside>
+</div>
+</section>
+
+<section class="case-section" id="rules">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="rEyebrow">WHAT IS MEASURED AND WHEN IT RAISES A FLAG</p>
+<h2><span class="section-num">02</span><span data-k="rTitle">Indicators and control rules</span></h2>
+<p class="lead" data-k="rLead">The status of a project is not typed in by hand: it is the most serious signal raised by the rules. Deadlines are measured from a stated reference date, so results can be reproduced.</p>
+</header>
+
+<div class="step-head"><span class="step-label">02.1 · <span data-k="indL">Indicators</span></span><h3 data-k="indT">Derived from the project records</h3></div>
+<div class="card card-wide example">
+<table>
+<thead><tr><th data-k="th1">Indicator</th><th data-k="th2">Definition</th><th data-k="th3">Why it matters</th></tr></thead>
+<tbody>
+<tr><td data-k="i1">Financial progress</td><td data-k="i1d">spending ÷ allocated funds</td><td data-k="i1w">calculated, never stored, so it cannot drift from the amounts</td></tr>
+<tr><td data-k="i2">Activity progress</td><td data-k="i2d">share of planned activities completed</td><td data-k="i2w">compared with spending to detect divergence</td></tr>
+<tr><td data-k="i3">Days to deadline</td><td data-k="i3d">due date − reference date</td><td data-k="i3w">read together with activity progress</td></tr>
+<tr><td data-k="i4">Spending–activity gap</td><td data-k="i4d">financial progress − activity progress, in points</td><td data-k="i4w">a large gap asks for a check of definitions and dates</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="step-head"><span class="step-label">02.2 · <span data-k="ruL">Rules</span></span><h3 data-k="ruT">Four rules, one status per project</h3></div>
+<div class="card card-wide example keep3">
+<table>
+<thead><tr><th data-k="rh1">Rule</th><th data-k="rh2">Condition (illustrative thresholds)</th><th data-k="rh3">Resulting status</th></tr></thead>
+<tbody>
+<tr><td data-k="r1">Close deadline</td><td data-k="r1c">deadline within 45 days and activities below 60%</td><td class="res" data-k="r1s">Potential issue</td></tr>
+<tr><td data-k="r2">Deadline to watch</td><td data-k="r2c">deadline within 90 days and activities below 65%</td><td class="res" data-k="r2s">To monitor</td></tr>
+<tr><td data-k="r3">Divergence</td><td data-k="r3c">financial progress exceeds activity progress by 20 points or more</td><td class="res" data-k="r3s">To monitor</td></tr>
+<tr><td data-k="r4">Missing data</td><td data-k="r4c">date of the last progress report not available</td><td class="res" data-k="r4s">Awaiting data</td></tr>
+</tbody>
+</table>
+<p class="small-note" data-k="ruNote">With no rule triggered the status is “No signal”, not “Regular”: the absence of a flag does not certify that a project is on track.</p>
+</div>
+<div class="grid grid-2 findings">
+<article><span class="f-tag" data-k="f1Tag">Design choice</span><h4 data-k="f1T">An alert is a prompt to check, not a verdict</h4><p data-k="f1">Each alert names the project, the rule and the numbers behind it — “31 days to the deadline, activities at 48%” — so the reader can judge it. The decision stays with the people responsible.</p></article>
+<article><span class="f-tag" data-k="f2Tag">Design choice</span><h4 data-k="f2T">Missing data is a status of its own</h4><p data-k="f2">A project without a recent progress report is neither late nor fine: it is flagged as “awaiting data”. Mixing the two would hide exactly the cases that need attention.</p></article>
+</div>
+</div>
+</section>
+
+<section class="case-section" id="architecture">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="aEyebrow">HOW IT IS BUILT</p>
+<h2><span class="section-num">03</span><span data-k="aTitle">Calculations in Python, visualisation in JavaScript</span></h2>
+<p class="lead" data-k="aLead">The logic lives in the backend; the interface only displays what the API returns. Changing a threshold means editing one line of configuration, and the tests confirm that status and alerts stay consistent.</p>
+</header>
+<div class="flow" role="img" aria-label="Architecture: project records in a SQLite database feed a Python rules engine exposed through a FastAPI interface, which serves the dashboard, the alerts and the reports.">
+<div class="flow-col"><span class="flow-tag" data-k="fIn">Data</span>
+<div class="fbox"><strong data-k="aIn1">Project records</strong><small data-k="aIn1s">funds, spending, progress, deadlines · SQLite</small></div>
+<div class="fbox"><strong data-k="aIn2">Rule configuration</strong><small data-k="aIn2s">thresholds and reference date in one place</small></div>
+</div>
+<div class="flow-arrow" aria-hidden="true"></div>
+<div class="flow-col"><span class="flow-tag" data-k="fModel">Logic</span>
+<div class="fbox fbox-core"><strong data-k="aCore">Rules engine · Python</strong><small data-k="aCores">derives indicators, status, alerts and assessment texts; exposed through a FastAPI web API and covered by 19 automated tests</small></div>
+</div>
+<div class="flow-arrow" aria-hidden="true"></div>
+<div class="flow-col"><span class="flow-tag" data-k="fOut">Output</span>
+<div class="fbox fbox-out"><strong data-k="aOut">Dashboard</strong><small data-k="aOuts">overview, project portfolio, alerts · JavaScript</small></div>
+<div class="fbox fbox-check"><strong data-k="aOut2">Reports</strong><small data-k="aOut2s">printable PDF and editable PowerPoint</small></div>
+</div>
+</div>
+
+<div class="step-head"><span class="step-label">03.1 · <span data-k="revL">Reviewing AI-generated code</span></span><h3 data-k="revT">What I changed after the first working version</h3><p data-k="revB">The first version worked on screen, but a review showed that the logic was not where it should be.</p></div>
+<div class="grid grid-3 findings">
+<article><span class="f-tag" data-k="v1Tag">Found</span><h4 data-k="v1T">Rules in three places</h4><p data-k="v1">Some alerts were fixed text in the page, others came from Python, and the reports used a separate JavaScript function. I moved every rule into one Python module.</p></article>
+<article><span class="f-tag" data-k="v2Tag">Found</span><h4 data-k="v2T">Status typed by hand</h4><p data-k="v2">Project status was a stored label, and one alert simply read that label. Status is now derived from the rules, so it cannot contradict the numbers.</p></article>
+<article><span class="f-tag" data-k="v3Tag">Found</span><h4 data-k="v3T">Redundant values</h4><p data-k="v3">Financial progress was stored next to the amounts it is computed from. It is now calculated, and tests check that it matches spending ÷ funds for every project.</p></article>
+</div>
+</div>
+</section>
+
+<section class="case-section" id="demo">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="dEyebrow">TRY IT</p>
+<h2><span class="section-num">04</span><span data-k="dTitle">The dashboard</span></h2>
+<p class="lead" data-k="dLead">The version on this site is static: the Python backend was run once and its answers were saved into the page, so it opens without a server or a password. The results are exactly those computed by the rules engine.</p>
+</header>
+<div class="dash-shots">
+<figure class="card dash-main"><img src="assets/dashboards/overview.webp" alt="" loading="lazy"/><figcaption><strong data-k="c1L">Overview.</strong> <span data-k="c1">Totals, average progress, status of the portfolio and the projects to check first.</span></figcaption></figure>
+<figure class="card"><img src="assets/dashboards/portfolio.webp" alt="" loading="lazy"/><figcaption><strong data-k="c2L">Portfolio.</strong> <span data-k="c2">Search and filters; each project opens a sheet with its signals and a suggested check.</span></figcaption></figure>
+<figure class="card"><img src="assets/dashboards/alerts.webp" alt="" loading="lazy"/><figcaption><strong data-k="c3L">Alerts.</strong> <span data-k="c3">One line per triggered rule, ordered by severity, with the numbers behind it.</span></figcaption></figure>
+</div>
+<div class="dash-cta"><a class="button primary" href="dashboards/governance-demo.html" data-k="ctaDemo2">Open the interactive demo →</a><span class="dash-cta-note" data-k="ctaNote2">The full-stack version (API, database, tests, protected online deployment) is available on request.</span></div>
+</div>
+</section>
+
+<section class="case-section" id="next">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="nEyebrow">FROM PROTOTYPE TO PRODUCT</p>
+<h2><span class="section-num">05</span><span data-k="nTitle">Next steps and lessons</span></h2>
+<p class="lead" data-k="nLead">To become an operational tool, the dashboard needs real data sources and an archive. The planned architecture keeps the same principle: data in a database, logic in Python, display only in the interface.</p>
+</header>
+<div class="grid grid-3 findings">
+<article><span class="f-tag" data-k="s1Tag">Data</span><h4 data-k="s1T">Automatic data collection</h4><p data-k="s1">Published documents collected from online registers (through APIs where available, otherwise from the public pages), PDFs downloaded and key fields extracted; invoices and payment status read from the accounting software.</p></article>
+<article><span class="f-tag" data-k="s2Tag">Archive</span><h4 data-k="s2T">PostgreSQL as the system of record</h4><p data-k="s2">Projects, budgets, documents and the links between them, with a log of every import and a fingerprint of each file, so that every number can be traced back to its source.</p></article>
+<article><span class="f-tag" data-k="s3Tag">Use</span><h4 data-k="s3T">Users, roles and validation</h4><p data-k="s3">Individual logins and per-office visibility, thresholds agreed with users, and a queue for the cases that cannot be read automatically and need a person.</p></article>
+</div>
+<div class="grid grid-3 takeaway-cards">
+<article class="seg-neutral"><span>01</span><p data-k="le1">The value of a dashboard is in the definitions: what each number means, where it comes from and when it should raise a flag.</p></article>
+<article class="seg-neutral"><span>02</span><p data-k="le2">AI speeds up building an interface; reviewing where the logic lives, and testing it, is still the analyst's job.</p></article>
+<article class="seg-neutral"><span>03</span><p data-k="le3">Saying “we don't know yet” is a valid output. A tool that hides missing data gives false confidence.</p></article>
+</div>
+</div>
+</section>
+</main>
+
+
+
+
+
+<footer><span>Silvia De Sio</span><small>DATA ANALYTICS · SCIENTIFIC THINKING · BUSINESS IMPACT</small><a data-i18n="backTop" href="#top">Back to top</a></footer>
+<script>
+(function(){
+ const copy={en:{"heroEyebrow": "DECISION SUPPORT · DASHBOARDS", "heroTitle": "A project-governance dashboard,<br/>from prototype to full stack", "heroRole": "Personal project · 2026 · AI-assisted development", "heroBody": "A manager overseeing a portfolio of funded projects needs to know where to look first: which projects are close to a deadline, where spending and activities diverge, where data are missing. I defined the indicators and the control rules, built the tool with AI assistance, then reviewed and restructured the code so that every number and every alert is computed in one tested Python module.", "meta1": "KPI design", "meta2": "Rule-based alerts", "meta5": "JavaScript visualisation", "meta6": "Automated tests", "ctaDemo": "Open the interactive demo →", "ctaNote": "Synthetic data · interface in Italian · no login needed", "navQuestion": "Question", "navRules": "Indicators &amp; rules", "navArch": "Architecture", "navDemo": "Demo", "navNext": "Next steps", "qEyebrow": "THE MANAGEMENT QUESTION", "qTitle": "Where should a manager look first?", "qLead": "Information on funded projects is spread across accounting, procurement records and progress reports. The dashboard does not replace any of them: it brings the key indicators into one view and points to the projects that need a check — and says why.", "cy1T": "Choose indicators", "cy1": "Only quantities that can be measured or derived reliably from the records.", "cy2T": "Write explicit rules", "cy2": "Each alert is a condition with a stated threshold, not a hidden score.", "cy3T": "Compute in one place", "cy3": "Status, alerts and assessments are calculated in Python and tested.", "cy4T": "Show and explain", "cy4": "The interface only displays results, and every alert states the rule that fired.", "discLabel": "About the data", "disc": "All eight projects are synthetic and the tool is not connected to any real system. Thresholds are illustrative: in a real setting they would be agreed with the people who use the dashboard.", "rEyebrow": "WHAT IS MEASURED AND WHEN IT RAISES A FLAG", "rTitle": "Indicators and control rules", "rLead": "The status of a project is not typed in by hand: it is the most serious signal raised by the rules. Deadlines are measured from a stated reference date, so results can be reproduced.", "indL": "Indicators", "indT": "Derived from the project records", "th1": "Indicator", "th2": "Definition", "th3": "Why it matters", "i1": "Financial progress", "i1d": "spending ÷ allocated funds", "i1w": "calculated, never stored, so it cannot drift from the amounts", "i2": "Activity progress", "i2d": "share of planned activities completed", "i2w": "compared with spending to detect divergence", "i3": "Days to deadline", "i3d": "due date − reference date", "i3w": "read together with activity progress", "i4": "Spending–activity gap", "i4d": "financial progress − activity progress, in points", "i4w": "a large gap asks for a check of definitions and dates", "ruL": "Rules", "ruT": "Four rules, one status per project", "rh1": "Rule", "rh2": "Condition (illustrative thresholds)", "rh3": "Resulting status", "r1": "Close deadline", "r1c": "deadline within 45 days and activities below 60%", "r1s": "Potential issue", "r2": "Deadline to watch", "r2c": "deadline within 90 days and activities below 65%", "r2s": "To monitor", "r3": "Divergence", "r3c": "financial progress exceeds activity progress by 20 points or more", "r3s": "To monitor", "r4": "Missing data", "r4c": "date of the last progress report not available", "r4s": "Awaiting data", "ruNote": "With no rule triggered the status is “No signal”, not “Regular”: the absence of a flag does not certify that a project is on track.", "f1Tag": "Design choice", "f1T": "An alert is a prompt to check, not a verdict", "f1": "Each alert names the project, the rule and the numbers behind it — “31 days to the deadline, activities at 48%” — so the reader can judge it. The decision stays with the people responsible.", "f2Tag": "Design choice", "f2T": "Missing data is a status of its own", "f2": "A project without a recent progress report is neither late nor fine: it is flagged as “awaiting data”. Mixing the two would hide exactly the cases that need attention.", "aEyebrow": "HOW IT IS BUILT", "aTitle": "Calculations in Python, visualisation in JavaScript", "aLead": "The logic lives in the backend; the interface only displays what the API returns. Changing a threshold means editing one line of configuration, and the tests confirm that status and alerts stay consistent.", "fIn": "Data", "aIn1": "Project records", "aIn1s": "funds, spending, progress, deadlines · SQLite", "aIn2": "Rule configuration", "aIn2s": "thresholds and reference date in one place", "fModel": "Logic", "aCore": "Rules engine · Python", "aCores": "derives indicators, status, alerts and assessment texts; exposed through a FastAPI web API and covered by 19 automated tests", "fOut": "Output", "aOut": "Dashboard", "aOuts": "overview, project portfolio, alerts · JavaScript", "aOut2": "Reports", "aOut2s": "printable PDF and editable PowerPoint", "revL": "Reviewing AI-generated code", "revT": "What I changed after the first working version", "revB": "The first version worked on screen, but a review showed that the logic was not where it should be.", "v1Tag": "Found", "v1T": "Rules in three places", "v1": "Some alerts were fixed text in the page, others came from Python, and the reports used a separate JavaScript function. I moved every rule into one Python module.", "v2Tag": "Found", "v2T": "Status typed by hand", "v2": "Project status was a stored label, and one alert simply read that label. Status is now derived from the rules, so it cannot contradict the numbers.", "v3Tag": "Found", "v3T": "Redundant values", "v3": "Financial progress was stored next to the amounts it is computed from. It is now calculated, and tests check that it matches spending ÷ funds for every project.", "dEyebrow": "TRY IT", "dTitle": "The dashboard", "dLead": "The version on this site is static: the Python backend was run once and its answers were saved into the page, so it opens without a server or a password. The results are exactly those computed by the rules engine.", "c1L": "Overview.", "c1": "Totals, average progress, status of the portfolio and the projects to check first.", "c2L": "Portfolio.", "c2": "Search and filters; each project opens a sheet with its signals and a suggested check.", "c3L": "Alerts.", "c3": "One line per triggered rule, ordered by severity, with the numbers behind it.", "ctaDemo2": "Open the interactive demo →", "ctaNote2": "The full-stack version (API, database, tests, protected online deployment) is available on request.", "nEyebrow": "FROM PROTOTYPE TO PRODUCT", "nTitle": "Next steps and lessons", "nLead": "To become an operational tool, the dashboard needs real data sources and an archive. The planned architecture keeps the same principle: data in a database, logic in Python, display only in the interface.", "s1Tag": "Data", "s1T": "Automatic data collection", "s1": "Published documents collected from online registers (through APIs where available, otherwise from the public pages), PDFs downloaded and key fields extracted; invoices and payment status read from the accounting software.", "s2Tag": "Archive", "s2T": "PostgreSQL as the system of record", "s2": "Projects, budgets, documents and the links between them, with a log of every import and a fingerprint of each file, so that every number can be traced back to its source.", "s3Tag": "Use", "s3T": "Users, roles and validation", "s3": "Individual logins and per-office visibility, thresholds agreed with users, and a queue for the cases that cannot be read automatically and need a person.", "le1": "The value of a dashboard is in the definitions: what each number means, where it comes from and when it should raise a flag.", "le2": "AI speeds up building an interface; reviewing where the logic lives, and testing it, is still the analyst's job.", "le3": "Saying “we don't know yet” is a valid output. A tool that hides missing data gives false confidence."},it:{"heroEyebrow": "SUPPORTO DECISIONALE · DASHBOARD", "heroTitle": "Una dashboard di governance dei progetti,<br/>dal prototipo al full-stack", "heroRole": "Progetto personale · 2026 · sviluppo assistito da AI", "heroBody": "Chi governa un portafoglio di progetti finanziati deve sapere dove guardare per primo: quali progetti sono vicini alla scadenza, dove spesa e attività divergono, dove mancano dati. Ho definito gli indicatori e le regole di controllo, ho costruito lo strumento con l'assistenza dell'AI, poi ho rivisto e riorganizzato il codice perché ogni numero e ogni allerta siano calcolati in un unico modulo Python testato.", "meta1": "Progettazione KPI", "meta2": "Allerte basate su regole", "meta5": "Visualizzazione in JavaScript", "meta6": "Test automatici", "ctaDemo": "Apri la demo interattiva →", "ctaNote": "Dati sintetici · interfaccia in italiano · nessun accesso richiesto", "navQuestion": "Domanda", "navRules": "Indicatori e regole", "navArch": "Architettura", "navDemo": "Demo", "navNext": "Prossimi passi", "qEyebrow": "LA DOMANDA MANAGERIALE", "qTitle": "Dove deve guardare per primo un manager?", "qLead": "Le informazioni sui progetti finanziati sono distribuite tra contabilità, atti di acquisto e rapporti di avanzamento. La dashboard non sostituisce nessuna di queste fonti: porta gli indicatori principali in un'unica vista e indica i progetti da verificare, spiegando perché.", "cy1T": "Scegliere gli indicatori", "cy1": "Solo grandezze misurabili o ricavabili in modo affidabile dai dati.", "cy2T": "Scrivere regole esplicite", "cy2": "Ogni allerta è una condizione con una soglia dichiarata, non un punteggio nascosto.", "cy3T": "Calcolare in un solo posto", "cy3": "Stato, allerte e valutazioni sono calcolati in Python e testati.", "cy4T": "Mostrare e spiegare", "cy4": "L'interfaccia mostra solo i risultati, e ogni allerta dice quale regola l'ha attivata.", "discLabel": "Sui dati", "disc": "Gli otto progetti sono sintetici e lo strumento non è collegato a sistemi reali. Le soglie sono dimostrative: in un contesto reale andrebbero concordate con chi usa la dashboard.", "rEyebrow": "COSA SI MISURA E QUANDO SCATTA UNA SEGNALAZIONE", "rTitle": "Indicatori e regole di controllo", "rLead": "Lo stato di un progetto non è scritto a mano: è il segnale più grave tra quelli attivati dalle regole. Le scadenze sono misurate rispetto a una data di riferimento dichiarata, così i risultati sono riproducibili.", "indL": "Indicatori", "indT": "Ricavati dai dati di progetto", "th1": "Indicatore", "th2": "Definizione", "th3": "Perché serve", "i1": "Avanzamento finanziario", "i1d": "spesa ÷ risorse assegnate", "i1w": "calcolato e mai salvato, così non può divergere dagli importi", "i2": "Avanzamento attività", "i2d": "quota delle attività previste completate", "i2w": "confrontato con la spesa per individuare scostamenti", "i3": "Giorni alla scadenza", "i3d": "data di scadenza − data di riferimento", "i3w": "letto insieme all'avanzamento delle attività", "i4": "Scostamento spesa–attività", "i4d": "avanzamento finanziario − avanzamento attività, in punti", "i4w": "uno scostamento ampio richiede di verificare definizioni e date", "ruL": "Regole", "ruT": "Quattro regole, uno stato per progetto", "rh1": "Regola", "rh2": "Condizione (soglie dimostrative)", "rh3": "Stato risultante", "r1": "Scadenza vicina", "r1c": "scadenza entro 45 giorni e attività sotto il 60%", "r1s": "Criticità potenziale", "r2": "Scadenza da presidiare", "r2c": "scadenza entro 90 giorni e attività sotto il 65%", "r2s": "Da monitorare", "r3": "Disallineamento", "r3c": "avanzamento finanziario superiore a quello delle attività di almeno 20 punti", "r3s": "Da monitorare", "r4": "Dato mancante", "r4c": "data dell'ultimo rapporto di avanzamento non disponibile", "r4s": "In attesa di dati", "ruNote": "Se nessuna regola si attiva lo stato è «Nessun segnale», non «Regolare»: l'assenza di una segnalazione non certifica che il progetto sia in linea.", "f1Tag": "Scelta progettuale", "f1T": "Un'allerta invita a verificare, non emette un giudizio", "f1": "Ogni allerta indica progetto, regola e numeri che l'hanno attivata — «31 giorni alla scadenza, attività al 48%» — così chi legge può valutarla. La decisione resta alle persone responsabili.", "f2Tag": "Scelta progettuale", "f2T": "Il dato mancante è uno stato a sé", "f2": "Un progetto senza un rapporto di avanzamento recente non è né in ritardo né in regola: è segnalato «in attesa di dati». Confondere i due casi nasconderebbe proprio quelli che richiedono attenzione.", "aEyebrow": "COME È COSTRUITA", "aTitle": "Calcoli in Python, visualizzazione in JavaScript", "aLead": "La logica sta nel backend; l'interfaccia mostra soltanto ciò che restituisce l'API. Cambiare una soglia significa modificare una riga di configurazione, e i test confermano che stato e allerte restano coerenti.", "fIn": "Dati", "fModel": "Logica", "fOut": "Output", "aIn1": "Dati di progetto", "aIn1s": "risorse, spesa, avanzamenti, scadenze · SQLite", "aIn2": "Configurazione delle regole", "aIn2s": "soglie e data di riferimento in un solo punto", "aCore": "Motore delle regole · Python", "aCores": "ricava indicatori, stato, allerte e testi di valutazione; esposto tramite un'API web FastAPI e coperto da 19 test automatici", "aOut": "Dashboard", "aOuts": "vista direzionale, portafoglio progetti, allerte · JavaScript", "aOut2": "Report", "aOut2s": "PDF stampabile e PowerPoint modificabile", "revL": "Revisione del codice generato con l'AI", "revT": "Cosa ho cambiato dopo la prima versione funzionante", "revB": "La prima versione funzionava a schermo, ma una revisione ha mostrato che la logica non era dove doveva essere.", "v1Tag": "Rilevato", "v1T": "Regole in tre posti diversi", "v1": "Alcune allerte erano testo fisso nella pagina, altre arrivavano dal Python, e i report usavano una funzione JavaScript separata. Ho spostato tutte le regole in un unico modulo Python.", "v2Tag": "Rilevato", "v2T": "Stato scritto a mano", "v2": "Lo stato del progetto era un'etichetta salvata, e un'allerta si limitava a leggerla. Ora lo stato deriva dalle regole, quindi non può contraddire i numeri.", "v3Tag": "Rilevato", "v3T": "Valori ridondanti", "v3": "L'avanzamento finanziario era salvato accanto agli importi da cui si calcola. Ora è calcolato, e i test verificano che corrisponda a spesa ÷ risorse per ogni progetto.", "dEyebrow": "PROVALA", "dTitle": "La dashboard", "dLead": "La versione su questo sito è statica: il backend Python è stato eseguito una volta e le sue risposte sono state salvate nella pagina, che quindi si apre senza server né password. I risultati sono esattamente quelli calcolati dal motore delle regole.", "c1L": "Vista direzionale.", "c1": "Totali, avanzamenti medi, stato del portafoglio e i progetti da verificare per primi.", "c2L": "Portafoglio.", "c2": "Ricerca e filtri; ogni progetto apre una scheda con i suoi segnali e una verifica suggerita.", "c3L": "Allerte.", "c3": "Una riga per ogni regola attivata, in ordine di gravità, con i numeri che la motivano.", "ctaDemo2": "Apri la demo interattiva →", "ctaNote2": "La versione full-stack (API, database, test, pubblicazione online protetta) è disponibile su richiesta.", "nEyebrow": "DAL PROTOTIPO AL PRODOTTO", "nTitle": "Prossimi passi e lezioni", "nLead": "Per diventare uno strumento operativo la dashboard ha bisogno di fonti dati reali e di un archivio. L'architettura prevista mantiene lo stesso principio: dati in un database, logica in Python, solo visualizzazione nell'interfaccia.", "s1Tag": "Dati", "s1T": "Raccolta automatica dei dati", "s1": "Atti pubblicati raccolti dai registri online (tramite API dove disponibili, altrimenti dalle pagine pubbliche), PDF scaricati e campi principali estratti; fatture e stato dei pagamenti letti dal software contabile.", "s2Tag": "Archivio", "s2T": "PostgreSQL come archivio di riferimento", "s2": "Progetti, budget, documenti e collegamenti tra loro, con il registro di ogni importazione e un'impronta di ogni file, perché ogni numero si possa ricondurre alla sua fonte.", "s3Tag": "Uso", "s3T": "Utenti, ruoli e validazione", "s3": "Accessi individuali e visibilità per ufficio, soglie concordate con gli utenti e una coda per i casi che non si possono leggere automaticamente e richiedono una persona.", "le1": "Il valore di una dashboard sta nelle definizioni: cosa significa ogni numero, da dove viene e quando deve far scattare una segnalazione.", "le2": "L'AI accelera la costruzione dell'interfaccia; verificare dove sta la logica, e testarla, resta compito dell'analista.", "le3": "«Non lo sappiamo ancora» è un risultato valido. Uno strumento che nasconde i dati mancanti dà una falsa sicurezza."}}; const nav={"en": {"navHome": "Home", "navAbout": "About", "navProjects": "Projects", "navContact": "Contacts", "backTop": "Back to top"}, "it": {"navHome": "Home", "navAbout": "Chi sono", "navProjects": "Progetti", "navContact": "Contatti", "backTop": "Torna all'inizio ↑"}};
+ function setLang(lang){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=copy[lang][el.dataset.k]; if(v!==undefined) el.innerHTML=v;});
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=nav[lang][el.dataset.i18n]; if(v!==undefined) el.innerHTML=v;});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  try{localStorage.setItem('portfolio-language',lang)}catch(e){}
+ }
+ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+ let saved='en'; try{saved=localStorage.getItem('portfolio-language')||'en'}catch(e){}
+ setLang(saved==='it'?'it':'en');
+})();
+</script>
+</body>
+</html>

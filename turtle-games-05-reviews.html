@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Turtle Games analytical deep dive — Customer Voice & NLP."/>
+<title>Turtle Games — Customer Voice & NLP | Silvia De Sio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><link href="turtle-games.css" rel="stylesheet"/>
+<style>
+html{scroll-behavior:smooth}
+.single-deep-hero{max-width:1180px;margin:0 auto;padding:44px 5% 28px}
+.single-deep-hero .eyebrow{color:var(--coral);margin:30px 0 12px}
+.single-deep-hero h1{font:600 clamp(38px,4.4vw,60px)/1.08 'Playfair Display',serif;color:var(--cream);margin:0 0 12px}
+.single-deep-hero>p:last-child{max-width:780px;color:rgba(245,238,227,.78);font-size:16px;line-height:1.65}
+.single-deep-content{max-width:1180px;margin:0 auto;padding:0 5% 45px}
+.single-deep-content .case-section{margin-top:0}
+.deep-page-nav{max-width:1180px;margin:20px auto 65px;padding:20px 5%;border-top:1px solid rgba(211,177,105,.35);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.deep-page-nav a{color:#e6c77f;text-decoration:none;font:500 12px 'DM Mono',monospace}
+.deep-page-nav a:hover{color:var(--coral)}
+@media(max-width:700px){.single-deep-hero{padding-top:30px}.deep-page-nav{margin-bottom:40px}}
+</style>
+</head>
+<body class="case-study-page" id="top">
+<header class="topbar"><a class="brand" href="index.html#home">Silvia De Sio</a><nav aria-label="Main navigation"><a data-i18n="navHome" href="index.html#home">Home</a><a data-i18n="navAbout" href="index.html#about">About</a><a class="active" data-i18n="navProjects" href="index.html#projects">Projects</a><a data-i18n="navContact" href="index.html#contact">Contacts</a></nav><div class="language"><button class="active" data-lang="en">EN</button><span>|</span><button data-lang="it">IT</button></div></header>
+<main>
+<section class="single-deep-hero">
+      <a class="back-link" href="turtle-games-overview.html" data-en="← Analytical overview" data-it="← Panoramica del percorso">← Analytical overview</a>
+      <p class="eyebrow" data-en="ANALYTICAL DEEP DIVE · 05 / 06" data-it="APPROFONDIMENTO ANALITICO · 05 / 06">ANALYTICAL DEEP DIVE · 05 / 06</p>
+      <h1 data-page-en="Customer Voice & NLP" data-page-it="Voce dei clienti e NLP">Customer Voice & NLP</h1>
+      <p data-page-en="Sentiment, recensioni e limiti dell’analisi lessicale" data-page-it="Sentiment, reviews and the limits of lexicon-based analysis">Sentiment, recensioni e limiti dell’analisi lessicale</p>
+    </section>
+<div class="single-deep-content"><section class="case-section reviews-section" data-step="05" id="reviews"><div class="section-heading"><p class="eyebrow" data-i18n="reviewsEyebrow">LISTEN TO THE CUSTOMER VOICE</p><h2 data-i18n="reviewsTitle" data-step="05">What do reviews tell us — and what do sentiment scores leave unexplained?</h2><p data-i18n="reviewsIntro">Lexicon-based sentiment provides a broad polarity signal. Looking at the most positive and negative comments reveals why a next step should identify themes and specific issues, rather than rely on a single overall score.</p></div><div class="nlp-method-heading"><h3>Two methods, two scoring systems</h3><p>VADER Compound and TextBlob Polarity both range from −1 to +1, but use different logic and, in this analysis, different text preparation. Their scores should not be treated as interchangeable.</p></div><div class="nlp-grid nlp-method-grid"><div class="nlp-card"><span class="micro-label">METHOD 01</span><h3>VADER · compound</h3><p data-i18n="vaderBody">VADER combines a sentiment lexicon with rules for context, emphasis and negation. The compound score summarises overall sentiment from −1 (negative) to +1 (positive).</p><div class="nlp-metrics"><div><small>Mean</small><strong>0.73</strong></div><div><small>Median</small><strong>0.87</strong></div><div><small>IQR</small><strong>0.64–0.95</strong></div></div></div>
+<div class="nlp-card"><span class="micro-label">METHOD 02</span><h3>TextBlob · polarity</h3><p data-i18n="blobBody">TextBlob returns a polarity score from −1 to +1, indicating negative-to-positive language. It is a different measure and should not be read as equivalent to VADER compound.</p><div class="nlp-metrics"><div><small>Mean</small><strong>0.24</strong></div><div><small>Median</small><strong>0.20</strong></div><div><small>IQR</small><strong>0.07–0.40</strong></div></div></div>
+</div>
+<div class="nlp-visual-grid">
+<figure class="research-figure"><div class="figure-kicker" data-i18n="nlpDistributionKicker">SENTIMENT DISTRIBUTIONS</div><h3 data-i18n="nlpDistributionTitle">The score distributions show two different sentiment patterns</h3><p class="figure-question" data-i18n="nlpDistributionQuestion"><strong>Question.</strong> Do TextBlob Polarity and VADER Compound produce similar score distributions?</p><img alt="Overlaid proportional histograms of TextBlob polarity and VADER compound scores" class="chart-white" src="assets/trimmed/nlp-polarity-compound-distribution.png" style=""/><figcaption data-i18n="nlpDistributionCaption">Proportional distributions of TextBlob Polarity and VADER Compound, both scaled from −1 to +1.</figcaption><p class="figure-conclusion conclusion-emphasis" data-i18n="nlpDistributionConclusion"> VADER Compound scores are concentrated near the positive end, while TextBlob Polarity is more broadly distributed and centred at lower positive values. The two tools are not interchangeable: they use different scoring logic and, in this analysis, different text preprocessing.</p></figure>
+<figure class="research-figure"><div class="figure-kicker" data-i18n="nlpBoxplotKicker">COMPARING THE SCORES</div><h3 data-i18n="nlpBoxplotTitle">The boxplots show different medians, spread and outliers</h3><p class="figure-question" data-i18n="nlpBoxplotQuestion"><strong>Question.</strong> Does the difference remain visible when comparing medians and dispersion?</p><img alt="Boxplots comparing TextBlob polarity and VADER compound score distributions" class="chart-white" src="assets/trimmed/nlp-polarity-compound-boxplot.png" style=""/><figcaption data-i18n="nlpBoxplotCaption">Boxplots summarise the centre, spread and extreme values of the two sentiment scores.</figcaption><p class="figure-conclusion conclusion-emphasis" data-i18n="nlpBoxplotConclusion"> VADER Compound is shifted strongly toward positive values; TextBlob Polarity is less concentrated at the upper end. The contrast should be interpreted cautiously because the two methods were applied to differently prepared text.</p></figure>
+</div>
+<p class="nlp-method-note standalone-method-note" data-i18n="nlpComparisonNote">VADER Compound was calculated on cleaned text reconstructed after tokenisation and stopword removal; TextBlob Polarity was applied to the combined full text. The two distributions are therefore indicative, not a controlled head-to-head comparison.</p><div class="review-examples">
+<div class="review-column negative-examples"><h3 data-i18n="negativeTitle">What do the lowest-scoring reviews say?</h3><p class="review-subtitle" data-i18n="negativeSubtitle">Selected by the lowest TextBlob polarity scores in the executed analysis</p>
+<article><span>−1.00</span><p>“Incomplete kit! Very disappointing!”</p></article>
+<article><span>−0.75</span><p>“Eggs split and were unusable. Disappointed.”</p></article>
+<article><span>−0.63</span><p>“If you, like me, used to play D&amp;D … this game is for you!”</p></article>
+<article><span>−0.59</span><p>“I’m sorry. I just find this product to be boring … disappointing.”</p></article>
+<article><span>−0.55</span><p>“I believe it will be helpful for a conversation about anger control.”</p></article>
+</div>
+<div class="review-column positive-examples"><h3 data-i18n="positiveTitle">What do the highest-scoring reviews say?</h3><p class="review-subtitle" data-i18n="positiveSubtitle">Selected by the highest TextBlob polarity scores in the executed analysis</p>
+<article><span>+1.00</span><p>“A+ great!”</p></article>
+<article><span>+1.00</span><p>“Great resource … works well with kids and teens … perfect!”</p></article>
+<article><span>+1.00</span><p>“It is great!!! five stars”</p></article>
+<article><span>+1.00</span><p>“Great! Thank you. Great!”</p></article>
+<article><span>+1.00</span><p>“Great product! My students loved it! … five stars”</p></article>
+</div>
+</div>
+<div class="nlp-reflection"><h3 data-i18n="nlpLearningTitle">What sentiment scores miss</h3><p data-i18n="nlpLearningBody">The scores provide a broad polarity signal, but do not reliably explain what customers liked or disliked. The different distributions partly reflect different scoring methods and preprocessing. Generic lexicons can miss product-specific meaning, mixed opinions, irony and references to star ratings; the extreme examples illustrate this limitation.</p><h4>Next step: identify review themes</h4><p data-i18n="nlpNextTitle"><strong>Next step:</strong> a supervised, multi-label theme classifier (e.g. product quality, gameplay, delivery and packaging), combined with aspect-level sentiment. This would turn reviews into more actionable evidence.</p>
+<div class="theme-example"><strong data-i18n="themeExampleTitle">How this could work alongside the segments</strong><p data-i18n="themeExampleBody">For example, if delivery complaints were concentrated among Premium customers, the business could investigate fulfilment reliability for a high-points group. If gameplay criticism appeared more often among Under-Engaged customers, product-specific guidance or different game recommendations could be tested. These are illustrative hypotheses: the current analysis did not link review themes to customer segments.</p></div>
+</div>
+<details class="technical-details"><summary data-i18n="nlpDetails">Explore methods and limitations</summary><div class="details-body">
+<p data-i18n="nlpDetailBody">After removing 18 duplicate Review–Summary pairs, 1,982 records remained. VADER compound was calculated on text reconstructed from alphabetic tokens after stopword removal; TextBlob polarity was calculated on the combined full_text. The two distributions are therefore not directly comparable. The five positive and five negative examples shown here were selected using TextBlob polarity in the executed analysis, not VADER Compound or star ratings. VADER Compound is shown separately in the distribution and boxplot; the two scores should not be conflated.</p>
+<p data-i18n="nlpSupervisedBody">A stronger next phase would define themes with the business first (for example: product completeness/quality, gameplay, delivery, packaging and age suitability), manually label a representative sample, train and evaluate a multi-label classifier on a held-out set, then assess sentiment within each theme. This would answer not only whether a review sounds positive or negative, but what it is about.</p>
+<p data-i18n="nlpRatingCaveat">The NLP subset used here retained Review and Summary text only. It does not support a comparison between predicted sentiment and customer star ratings, nor a new inferred star-rating distribution. That would require linked review-level ratings and a separately validated model.</p>
+</div></details><div class="section-conclusion"><h3 class="section-conclusion-title" data-i18n="mainTakeaway">Key takeaway</h3><p> The sentiment tools identify broad polarity, not the reasons behind it. A supervised, multi-label theme analysis could distinguish issues such as product completeness, gameplay, delivery and packaging, then connect those themes to customer segments to guide more targeted improvements.</p></div></section></div>
+<dialog class="action-dialog" id="actionDialog"><button aria-label="Close" class="dialog-close">×</button><p class="eyebrow" id="dialogEyebrow">PRACTICAL EXAMPLE</p><h3 id="dialogTitle"></h3><div id="dialogBody"></div></dialog>
+<nav class="deep-page-nav" aria-label="Adjacent analytical questions"><a class="deep-page-prev" href="turtle-games-04-segments.html">← Customer Segmentation</a><a class="deep-page-next" href="turtle-games-06-implications.html">Business Implications →</a></nav>
+</main>
+<footer><span>Silvia De Sio</span><small>DATA ANALYTICS · SCIENTIFIC THINKING · BUSINESS IMPACT</small><a data-i18n="backTop" href="#top">Back to top</a></footer>
+<script src="turtle-games.js"></script>
+<script>
+(function(){
+ const els=document.querySelectorAll('[data-page-en][data-page-it]');
+ const buttons=document.querySelectorAll('[data-lang]');
+ function sync(){
+  let lang=document.documentElement.lang==='it'?'it':'en';
+  els.forEach(el=>el.textContent=el.getAttribute('data-page-'+lang));
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));
+ sync();
+})();
+</script>
+</body></html>

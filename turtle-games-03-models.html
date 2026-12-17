@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Turtle Games analytical deep dive — Predictive Modelling."/>
+<title>Turtle Games — Predictive Modelling | Silvia De Sio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><link href="turtle-games.css" rel="stylesheet"/>
+<style>
+html{scroll-behavior:smooth}
+.single-deep-hero{max-width:1180px;margin:0 auto;padding:44px 5% 28px}
+.single-deep-hero .eyebrow{color:var(--coral);margin:30px 0 12px}
+.single-deep-hero h1{font:600 clamp(38px,4.4vw,60px)/1.08 'Playfair Display',serif;color:var(--cream);margin:0 0 12px}
+.single-deep-hero>p:last-child{max-width:780px;color:rgba(245,238,227,.78);font-size:16px;line-height:1.65}
+.single-deep-content{max-width:1180px;margin:0 auto;padding:0 5% 45px}
+.single-deep-content .case-section{margin-top:0}
+.deep-page-nav{max-width:1180px;margin:20px auto 65px;padding:20px 5%;border-top:1px solid rgba(211,177,105,.35);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.deep-page-nav a{color:#e6c77f;text-decoration:none;font:500 12px 'DM Mono',monospace}
+.deep-page-nav a:hover{color:var(--coral)}
+@media(max-width:700px){.single-deep-hero{padding-top:30px}.deep-page-nav{margin-bottom:40px}}
+</style>
+</head>
+<body class="case-study-page" id="top">
+<header class="topbar"><a class="brand" href="index.html#home">Silvia De Sio</a><nav aria-label="Main navigation"><a data-i18n="navHome" href="index.html#home">Home</a><a data-i18n="navAbout" href="index.html#about">About</a><a class="active" data-i18n="navProjects" href="index.html#projects">Projects</a><a data-i18n="navContact" href="index.html#contact">Contacts</a></nav><div class="language"><button class="active" data-lang="en">EN</button><span>|</span><button data-lang="it">IT</button></div></header>
+<main>
+<section class="single-deep-hero">
+      <a class="back-link" href="turtle-games-overview.html" data-en="← Analytical overview" data-it="← Panoramica del percorso">← Analytical overview</a>
+      <p class="eyebrow" data-en="ANALYTICAL DEEP DIVE · 03 / 06" data-it="APPROFONDIMENTO ANALITICO · 03 / 06">ANALYTICAL DEEP DIVE · 03 / 06</p>
+      <h1 data-page-en="Predictive Modelling" data-page-it="Modellazione predittiva">Predictive Modelling</h1>
+      <p data-page-en="Dai predittori ai modelli e alla diagnostica" data-page-it="From candidate predictors to models and diagnostics">Dai predittori ai modelli e alla diagnostica</p>
+    </section>
+<div class="single-deep-content"><section class="case-section models-section" data-step="03" id="models">
+<div class="section-heading">
+<p class="eyebrow" data-i18n="modelsEyebrow">TEST THE PREDICTORS</p>
+<h2 data-i18n="modelsTitle" data-step="03">Do linear relationships explain Loyalty Points — or do we need a different model?</h2>
+<p data-i18n="modelsIntro">Start with one predictor at a time, combine the candidate predictors, inspect the residual evidence, and only then test a threshold-based Decision Tree. A higher R² is not sufficient if the model assumptions are not supported.</p>
+</div>
+<div class="story-block">
+<p class="story-kicker" data-i18n="simpleStoryKicker">FIRST TEST · ONE PREDICTOR AT A TIME</p>
+<h3 data-i18n="simpleStoryTitle">Single-predictor plots show patterns a straight line may not capture</h3>
+<p class="figure-question" data-i18n="simpleStoryQuestion"><strong>Question.</strong> How much variation in Loyalty Points can Age, Remuneration and Spending Score each explain on its own?</p>
+<figure class="research-figure wide">
+<img alt="Three scatterplots showing Loyalty Points against Age, Remuneration and Spending Score" class="chart-white" src="assets/trimmed/eda-loyalty-predictor-scatterplots.png" style=""/>
+<figcaption data-i18n="simpleScatterCaption">Three separate views of Loyalty Points against Age, Remuneration and Spending Score, before fitting one-predictor-at-a-time linear models.</figcaption>
+</figure>
+<div class="simple-fit-grid">
+<figure class="research-figure">
+<img alt="Spending Score against Loyalty Points with a fitted simple linear regression line" class="chart-white" src="assets/trimmed/simple-linear-spending-fit.png" style=""/>
+<figcaption data-i18n="simpleFitCaption">Example of a simple linear fit using Spending Score, the strongest individual linear predictor.</figcaption>
+</figure>
+<div class="evidence-copy">
+<p data-i18n="simpleR2Summary">The individual R² values were approximately 0.18% for Age, 45.20% for Spending Score and 37.95% for Remuneration. Each simple regression uses one predictor only; the three models are not combined at this stage.</p>
+<p class="figure-conclusion conclusion-emphasis" data-i18n="simpleConclusion"> Spending Score performed best individually, but its explanatory power remained moderate. The scatterplots also showed visible structure that a single straight line could not capture.</p>
+</div>
+</div>
+</div>
+<div class="story-block">
+<p class="story-kicker" data-i18n="mlrStoryKicker">SECOND TEST · COMBINING PREDICTORS</p>
+<h3 data-i18n="mlrStoryTitle">MLR improves fit, but residuals reveal that the linear form is inadequate</h3>
+<p class="figure-question" data-i18n="mlrStoryQuestion"><strong>Question.</strong> Does a multiple linear model improve the explanation, and do its diagnostics support the assumptions?</p>
+<p data-i18n="mlrVariables">Age, Remuneration and Spending Score were selected as numeric predictors, with Loyalty Points as the target. The combination estimates each variable’s contribution while accounting for the others. Gender and Education were examined later to profile the K-Means clusters, not as regression predictors.</p>
+<div class="diagnostic-grid">
+<figure class="research-figure">
+<h4 data-i18n="residualQuestion">Overall residual pattern</h4>
+<img alt="Residuals plotted against predictors, showing a systematic pattern rather than random dispersion" class="chart-white" src="assets/trimmed/mlr-residuals.png" style=""/>
+<figcaption data-i18n="residualCaption">The residuals plotted against the predictors show a systematic, non-random pattern; the linear specification does not capture the relationship adequately.</figcaption>
+</figure>
+<figure class="research-figure">
+<h4 data-i18n="partialQuestion">Partial regression diagnostics</h4>
+<img alt="Partial regression plots for Age, Remuneration and Spending Score" class="chart-white" src="assets/trimmed/mlr-partial-regression.png" style=""/>
+<figcaption data-i18n="partialCaption">The partial regression plots show structure and changing dispersion, with departures from a straight-line pattern particularly visible for Remuneration and Spending Score.</figcaption>
+</figure>
+</div>
+<p data-i18n="mlrResult">The multiple linear model reached R² = 82.69%, higher than each simple regression. However, the diagnostic plots show why a stronger R² alone is not enough to select it.</p>
+<div aria-label="Multiple Linear Regression metrics" class="mlr-metrics-inline">
+<div><strong>82.69%</strong><span>R²</span></div><div><strong>26.29%</strong><span>MAE</span></div><div><strong>33.82%</strong><span>RMSE</span></div>
+<p data-i18n="mlrMetricNote">MLR metrics from the original model comparison. MAE and RMSE are relative percentages calculated against the mean predicted value, as in the original analysis.</p>
+</div>
+<p data-i18n="rReplicationNote">The multiple linear analysis was also reproduced in R, returning the same results as Python. This cross-language replication provided a consistency check and an opportunity to explore alternative visualisations.</p>
+<p class="figure-conclusion conclusion-emphasis" data-i18n="mlrConclusion"> The combined model improves the statistical fit, but the residual patterns and partial regression plots do not support treating the relationship as adequately linear. MLR remains a useful benchmark, not the selected forecasting model.</p>
+</div>
+<div class="story-block selected-model-block">
+<p class="story-kicker" data-i18n="treeStoryKicker">THIRD TEST · THRESHOLD-BASED PREDICTION</p>
+<h3 data-i18n="treeStoryTitle">The Decision Tree follows thresholds in the data more effectively</h3>
+<p class="figure-question" data-i18n="treeStoryQuestion"><strong>Question.</strong> Can sequential splits learn a more useful prediction structure without making the model unnecessarily complex?</p>
+<p data-i18n="treeStoryBody">The data were split into training and test sets (80/20). Tree complexity was explored through depth and leaf constraints, followed by cost-complexity pruning (ccp_alpha = 0.001). The final tree was selected to balance predictive performance with a decision structure that could be read and explained.</p>
+<div class="tree-explanation">
+<div class="tree-flow-wrap"><p class="tree-interpretation">The tree starts with Spending Score, then uses Remuneration thresholds to refine the estimate along each path. Age contributes very little to the fitted tree. The model does not assume one straight-line relationship: it learns a sequence of decision thresholds from the training data.</p>
+<h4 data-i18n="treeFlowTitle">How the prediction is produced</h4>
+<h4 class="tree-flow-heading" data-i18n="treeFlowHeading">How the tree predicts</h4><div aria-label="Decision Tree prediction flow: Spending Score is the first split; Remuneration refines the prediction in each branch." class="tree-flow tree-flow-detailed" role="img"><div class="tree-node tree-root"><strong data-i18n="treeRootRule">SPENDING SCORE ≤ 67.0?</strong><span data-i18n="treeRootNote">First split · main predictive driver</span></div><div class="tree-branches"><div class="tree-branch"><div class="branch-label" data-i18n="treeLowBranch">YES · LOWER SPENDING</div><div class="tree-node"><strong data-i18n="treeLowRule">SPENDING SCORE ≤ 15.5?</strong><span data-i18n="treeLowNote">Low-spending branch · Remuneration refines the predicted points</span></div><div class="tree-subthreshold" data-i18n="treeLowRem">REMUNERATION ≤ 68.88?  /  ≤ 33.62?</div><div class="tree-leaf" data-i18n="treeLowLeaf">TERMINAL LEAF → predicted Loyalty Points = mean value of customers in that leaf</div></div><div class="tree-branch"><div class="branch-label" data-i18n="treeHighBranch">NO · HIGHER SPENDING</div><div class="tree-node"><strong data-i18n="treeHighRule">REMUNERATION ≤ 43.87?</strong><span data-i18n="treeHighNote">Higher-spending branch · Remuneration refines the predicted points</span></div><div class="tree-subthreshold" data-i18n="treeHighRem">REMUNERATION ≤ 17.63?  /  ≤ 74.21?</div><div class="tree-leaf" data-i18n="treeHighLeaf">TERMINAL LEAF → predicted Loyalty Points = mean value of customers in that leaf</div></div></div></div><p class="tree-flow-note" data-i18n="treeFlowNote">The tree applies learned thresholds in sequence. Each terminal leaf returns an estimated Loyalty Points value; these splits describe predictive patterns, not causal effects.</p>
+<p class="small-note" data-i18n="treeFlowNote">The tree follows learned threshold conditions and returns the average Loyalty Points value of the terminal leaf. These are predictive splits, not causal rules.</p>
+</div>
+<div class="tree-driver-copy">
+<h4 data-i18n="treeDriversTitle">Which predictors drive the splits?</h4>
+<p data-i18n="treeDriversText">Remuneration and Spending Score carry most of the predictive signal in the fitted tree; Age contributes very little. The two importance views offer complementary evidence, not causal effects.</p>
+</div>
+</div>
+<div class="diagnostic-grid importance-grid">
+<figure class="research-figure">
+<h4 data-i18n="treeImportanceTitle">Feature importance</h4>
+<img alt="Decision Tree feature importance for Age, Remuneration and Spending Score" class="chart-white" src="assets/trimmed/decision-tree-feature-importance.png" style=""/>
+<figcaption data-i18n="treeImportanceCaption">Remuneration and Spending Score dominate the fitted tree’s feature importance; Age has negligible importance.</figcaption>
+</figure>
+<figure class="research-figure">
+<h4 data-i18n="treeDropTitle">Reduction in R²</h4>
+<img alt="Decision Tree importance based on reduction in R squared" class="chart-white" src="assets/trimmed/decision-tree-r2-drop-importance.png" style=""/>
+<figcaption data-i18n="treeDropCaption">The reduction-in-R² view provides a complementary indication of how much predictive fit depends on each feature.</figcaption>
+</figure>
+</div>
+<div class="model-comparison chart-panel">
+<div class="figure-kicker" data-i18n="modelComparisonKicker">MODEL COMPARISON</div>
+<h4 data-i18n="modelComparisonTitle">Comparing model performance</h4>
+<p class="figure-question" data-i18n="modelComparisonQuestion"><strong>Question.</strong> How much variation in Loyalty Points does each model explain?</p>
+<div class="r2-list">
+<div class="r2-row"><span>Age · simple linear</span><div><i style="width:0.18%"></i></div><strong>0.18%</strong></div>
+<div class="r2-row"><span>Spending Score · simple linear</span><div><i style="width:45.20%"></i></div><strong>45.20%</strong></div>
+<div class="r2-row"><span>Remuneration · simple linear</span><div><i style="width:37.95%"></i></div><strong>37.95%</strong></div>
+<div class="r2-row"><span>Multiple Linear Regression</span><div><i style="width:82.69%"></i></div><strong>82.69%</strong></div>
+<div class="r2-row selected"><span>Pruned Decision Tree Regressor</span><div><i style="width:97.34%"></i></div><strong>97.34%</strong></div>
+</div>
+<p class="figure-conclusion conclusion-emphasis" data-i18n="modelComparisonConclusion"> The pruned Decision Tree has the highest reported test-set R² and was selected for prediction within this dataset.</p>
+</div>
+<div class="selected-model-metrics">
+<h4 data-i18n="selectedTreeMetricsTitle">Selected model metrics</h4>
+<p data-i18n="heldOutTestSet">Held-out test set</p>
+<div class="metric-pair">
+<div><strong>97.34%</strong><span>R²</span></div>
+<div><strong>9.22%</strong><span>MAE</span></div>
+<div><strong>14.05%</strong><span>RMSE</span></div>
+</div>
+<p data-i18n="treeMetricsExplanation">These are the held-out test-set metrics for the selected, pruned Decision Tree Regressor. R² (97.34%) indicates the proportion of variation in Loyalty Points explained on the test set. MAE (9.22%) is the average absolute prediction error; RMSE (14.05%) is the square root of the average squared error and penalises larger errors more strongly. MAE and RMSE are relative percentages calculated using the reference mean in the original analysis.</p>
+</div>
+<p class="figure-conclusion final-model-conclusion conclusion-emphasis" data-i18n="finalModelConclusion"> The Decision Tree is the preferred model among those tested for estimating Loyalty Points from the available customer attributes. It does not predict revenue, customer lifetime value or future sales.</p>
+</div>
+<div class="section-conclusion"><h3 class="section-conclusion-title" data-i18n="mainTakeaway">Key takeaway</h3><p> The linear models provide a useful baseline, but diagnostics show non-linear structure. The pruned Decision Tree is therefore selected for prediction within this dataset; its first split is Spending Score, followed by Remuneration thresholds. These are predictive rules, not causal drivers.</p></div></section></div>
+<dialog class="action-dialog" id="actionDialog"><button aria-label="Close" class="dialog-close">×</button><p class="eyebrow" id="dialogEyebrow">PRACTICAL EXAMPLE</p><h3 id="dialogTitle"></h3><div id="dialogBody"></div></dialog>
+<nav class="deep-page-nav" aria-label="Adjacent analytical questions"><a class="deep-page-prev" href="turtle-games-02-data.html">← Data & Exploration</a><a class="deep-page-next" href="turtle-games-04-segments.html">Customer Segmentation →</a></nav>
+</main>
+<footer><span>Silvia De Sio</span><small>DATA ANALYTICS · SCIENTIFIC THINKING · BUSINESS IMPACT</small><a data-i18n="backTop" href="#top">Back to top</a></footer>
+<script src="turtle-games.js"></script>
+<script>
+(function(){
+ const els=document.querySelectorAll('[data-page-en][data-page-it]');
+ const buttons=document.querySelectorAll('[data-lang]');
+ function sync(){
+  let lang=document.documentElement.lang==='it'?'it':'en';
+  els.forEach(el=>el.textContent=el.getAttribute('data-page-'+lang));
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));
+ sync();
+})();
+</script>
+</body></html>

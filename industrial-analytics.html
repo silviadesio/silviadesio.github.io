@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Industrial analytics case study — physics-based energy and alloy-addition models for an electric-arc-furnace steel plant." name="description"/>
+<title>Models for Industry — Industrial Analytics | Silvia De Sio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><link href="turtle-case.css" rel="stylesheet"/><link href="industrial.css" rel="stylesheet"/>
+</head>
+<body class="case-study-page" id="top">
+<header class="topbar"><a class="brand" href="index.html#home">Silvia De Sio</a><nav aria-label="Main navigation"><a data-i18n="navHome" href="index.html#home">Home</a><a data-i18n="navAbout" href="index.html#about">About</a><a class="active" data-i18n="navProjects" href="index.html#projects">Projects</a><a data-i18n="navContact" href="index.html#contact">Contacts</a></nav><div class="language"><button class="active" data-lang="en">EN</button><span>|</span><button data-lang="it">IT</button></div></header>
+<main>
+<section class="case-hero">
+<div class="rail">
+<p class="eyebrow" data-k="heroEyebrow">INDUSTRIAL ANALYTICS · MODELS FOR INDUSTRY</p>
+<h1 class="hero-objective" data-k="heroTitle">Physics-based models<br/>for an electric-arc-furnace steel plant</h1>
+<div class="hero-company-context">
+<h2 data-k="heroRole">Process Technologist · Pittini Group · 2023–2026</h2>
+<p class="hero-company" data-k="heroBody">In steelmaking, many daily decisions — which scrap to charge, how much alloy to add — rest on experience and rules of thumb. I built models from first principles (heat and mass balances), applied them to production data, compared estimates with what actually happened, and refined them where the evidence showed a gap.</p>
+</div>
+<p class="hero-meta"><span data-k="meta1">Heat &amp; mass balances</span><i>·</i><span data-k="meta2">Excel modelling</span><i>·</i><span data-k="meta3">Validation on process data</span><i>·</i><span data-k="meta4">Operator decision support</span><i>·</i><span data-k="meta5">Inverse modelling</span></p>
+</div>
+</section>
+
+<nav aria-label="Case study sections" class="case-nav"><div class="rail"><a data-k="navApproach" href="#approach">Approach</a><a data-k="navEnergy" href="#energy">Energy model</a><a data-k="navAlloy" href="#alloys">Alloy additions</a><a data-k="navLime" href="#lime">Lime reactivity</a><a data-k="navLearn" href="#lessons">Lessons</a></div></nav>
+
+<section class="case-section" id="approach">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="apEyebrow">HOW THE MODELS WERE BUILT</p>
+<h2><span class="section-num">01</span><span data-k="apTitle">One method, applied to different process questions</span></h2>
+<p class="lead" data-k="apLead">Each model follows the same cycle: describe the process with physics, feed it real process inputs, compare its estimates with measured results, and use the deviations to find what the model is missing.</p>
+</header>
+<ol class="cycle">
+<li><span>1</span><strong data-k="cy1T">Physics first</strong><p data-k="cy1">Heat and mass balances define what the result should be, given the inputs.</p></li>
+<li><span>2</span><strong data-k="cy2T">Real inputs</strong><p data-k="cy2">Charge mix, tapped weight and chemistry come from the process records of each heat.</p></li>
+<li><span>3</span><strong data-k="cy3T">Estimate vs actual</strong><p data-k="cy3">Estimates are compared with measured energy or final chemistry, overall and heat by heat.</p></li>
+<li><span>4</span><strong data-k="cy4T">Refine on evidence</strong><p data-k="cy4">Systematic gaps point to missing physics; isolated outliers point to process anomalies.</p></li>
+</ol>
+<aside class="note-block"><strong data-k="discLabel">About the data on this page</strong><p data-k="disc">Production data from the plant are confidential, so this page describes the logic, assumptions and validation approach of each model. All numerical examples use round textbook values and are illustrative only.</p></aside>
+</div>
+</section>
+
+<section class="case-section" id="energy">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="enEyebrow">MODEL 1 · ELECTRIC ARC FURNACE</p>
+<h2><span class="section-num">02</span><span data-k="enTitle">How much energy will a given charge mix need?</span></h2>
+<p class="lead" data-k="enLead">Scrap types differ in composition, density and how wet they arrive. The goal was to estimate the electrical energy a charge mix would require before charging it, so that mixes could be compared and optimised.</p>
+</header>
+
+<div class="step-head"><span class="step-label">02.1 · <span data-k="enLogicL">The logic</span></span><h3 data-k="enLogicT">From charge mix to estimated energy</h3></div>
+<div class="flow" role="img" aria-label="Energy model: charge mix and composition of each material, plus water, feed a heat balance that estimates the energy per tonne, which is compared with measured consumption.">
+<div class="flow-col"><span class="flow-tag" data-k="fIn">Inputs</span>
+<div class="fbox"><strong data-k="enIn1">Charge mix</strong><small data-k="enIn1s">tonnes of each scrap type, pig iron and HBI</small></div>
+<div class="fbox"><strong data-k="enIn2">Average composition</strong><small data-k="enIn2s">of every scrap type and material</small></div>
+<div class="fbox"><strong data-k="enIn3">Water</strong><small data-k="enIn3s">moisture carried in with the charge</small></div>
+</div>
+<div class="flow-arrow" aria-hidden="true"></div>
+<div class="flow-col"><span class="flow-tag" data-k="fModel">Model</span>
+<div class="fbox fbox-core"><strong data-k="enCore">Heat balance</strong><small data-k="enCores">energy to heat, melt and superheat each material to tapping temperature, plus energy to heat and evaporate the water</small></div>
+</div>
+<div class="flow-arrow" aria-hidden="true"></div>
+<div class="flow-col"><span class="flow-tag" data-k="fOut">Output</span>
+<div class="fbox fbox-out"><strong data-k="enOut">Estimated kWh per tonne</strong><small data-k="enOuts">for any candidate charge mix</small></div>
+<div class="fbox fbox-check"><strong data-k="enChk">Check</strong><small data-k="enChks">compared with measured consumption</small></div>
+</div>
+</div>
+<div class="equation"><span class="eq-label" data-k="eqLabel">Key relation</span>
+<p class="eq">E<sub>charge</sub> = Σ<sub>i</sub> m<sub>i</sub> · h<sub>i</sub>(T<sub>tap</sub>) + m<sub>water</sub> · (c<sub>w</sub> · ΔT + L<sub>vap</sub>)</p>
+<p class="eq-note" data-k="enEqNote">m<sub>i</sub> = tonnes of material i · h<sub>i</sub> = energy to bring one tonne of it from ambient to liquid at tapping temperature, from its composition · m<sub>water</sub> = water in the charge · L<sub>vap</sub> = latent heat of evaporation</p>
+</div>
+
+<div class="step-head"><span class="step-label">02.2 · <span data-k="enExL">Illustrative example</span></span><h3 data-k="enExT">Why water matters</h3><p data-k="enExB">Heating water from 25 °C to 100 °C and evaporating it takes about 2.6 MJ per kg — roughly 0.7 kWh. Steam leaving the furnace hotter only adds to this.</p></div>
+<div class="metric-row">
+<div class="metric"><span data-k="w1L">1 t of water</span><strong>≈ 0.7 <small>MWh</small></strong></div>
+<div class="metric"><span data-k="w2L">1% moisture · 100 t charge</span><strong>≈ 7 <small>kWh/t</small></strong></div>
+<div class="metric metric-selected"><span data-k="w3L">3% moisture · wet season</span><strong>≈ 21 <small>kWh/t</small></strong></div>
+</div>
+<p class="small-note" data-k="enExNote">Textbook values, illustrative. A wet charge can add tens of kWh per tonne — enough to make two otherwise identical charge mixes look very different.</p>
+
+<div class="step-head"><span class="step-label">02.3 · <span data-k="enValL">Validation</span></span><h3 data-k="enValT">What the comparison with real heats showed</h3></div>
+<div class="grid grid-3 findings">
+<article><span class="f-tag" data-k="fd1Tag">Systematic gap</span><h4 data-k="fd1T">Estimates ran about 50 kWh per tonne low</h4><p data-k="fd1">The gap was consistent across heats, which pointed to missing physics rather than noise: the balance did not yet include heat lost through the furnace walls, roof, cooling water and off-gas.</p></article>
+<article><span class="f-tag" data-k="fd2Tag">Hidden variable</span><h4 data-k="fd2T">Moisture changes with the season</h4><p data-k="fd2">Water content is not measured per heat. Wet periods raise consumption in a way the charge mix alone cannot explain.</p></article>
+<article><span class="f-tag" data-k="fd3Tag">Data limitation</span><h4 data-k="fd3T">The charge mix is declared, not weighed</h4><p data-k="fd3">Process records indicate which scrap types were charged, but the weight of each type is not checked heat by heat. Part of the scatter comes from the inputs, not the model.</p></article>
+</div>
+<div class="conclusion"><span class="conclusion-label" data-k="nextL">Next refinement</span><p data-k="enNext">Add a heat-loss term calibrated on the systematic gap, and estimate an average moisture by season — or from weather forecasts — so the model reflects real operating conditions. Its purpose stays the same: compare candidate charge mixes on expected energy before charging them.</p></div>
+</div>
+</section>
+
+<section class="case-section" id="alloys">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="alEyebrow">MODEL 2 · LADLE FURNACE</p>
+<h2><span class="section-num">03</span><span data-k="alTitle">How much of each alloy does this heat need?</span></h2>
+<p class="lead" data-k="alLead">At the ladle furnace, operators adjust the chemistry of each heat to the grade specification. The model calculates the exact kilograms of each alloy from the tapped weight and the chemistry measured on arrival, using the real recovery of each alloy rather than a rule of thumb.</p>
+</header>
+
+<div class="step-head"><span class="step-label">03.1 · <span data-k="enLogicL">The logic</span></span><h3 data-k="alLogicT">From arrival chemistry to suggested additions</h3></div>
+<div class="flow" role="img" aria-label="Alloy model: tapped weight, arrival chemistry and target grade feed a mass balance per element using alloy content and real recovery, giving suggested kilograms of FeSiMn, FeSi, carburiser and CaSi.">
+<div class="flow-col"><span class="flow-tag" data-k="fIn">Inputs</span>
+<div class="fbox"><strong data-k="alIn1">Tapped weight</strong><small data-k="alIn1s">actual steel in the ladle</small></div>
+<div class="fbox"><strong data-k="alIn2">Arrival chemistry</strong><small data-k="alIn2s">Mn, Si, C measured at the ladle furnace</small></div>
+<div class="fbox"><strong data-k="alIn3">Target grade</strong><small data-k="alIn3s">chemistry required by the specification</small></div>
+</div>
+<div class="flow-arrow" aria-hidden="true"></div>
+<div class="flow-col"><span class="flow-tag" data-k="fModel">Model</span>
+<div class="fbox fbox-core"><strong data-k="alCore">Mass balance per element</strong><small data-k="alCores">element needed ÷ (element content of the alloy × real recovery), solved in sequence because FeSiMn also adds silicon</small></div>
+</div>
+<div class="flow-arrow" aria-hidden="true"></div>
+<div class="flow-col"><span class="flow-tag" data-k="fOut">Output</span>
+<div class="fbox fbox-out"><strong data-k="alOut">Suggested kg per alloy</strong><small>FeSiMn · FeSi · <span data-k="carb">carburiser</span> · CaSi</small></div>
+<div class="fbox fbox-check"><strong data-k="enChk">Check</strong><small data-k="alChks">final chemistry vs target, and vs what operators actually added</small></div>
+</div>
+</div>
+<div class="equation"><span class="eq-label" data-k="eqLabel">Key relation</span>
+<p class="eq">kg<sub>alloy</sub> = W<sub>tap</sub> · (%X<sub>target</sub> − %X<sub>arrival</sub>) ÷ (x<sub>alloy</sub> · η<sub>X</sub>)</p>
+<p class="eq-note" data-k="alEqNote">W<sub>tap</sub> = tapped weight · %X = content of element X (Mn, Si or C) · x<sub>alloy</sub> = share of X in the alloy · η<sub>X</sub> = real recovery: the fraction of the added element that actually ends up in the steel</p>
+</div>
+<div class="grid grid-4 alloys">
+<div><strong>FeSiMn</strong><span data-k="aMn">manganese (and some silicon)</span></div>
+<div><strong>FeSi</strong><span data-k="aSi">the remaining silicon</span></div>
+<div><strong data-k="carbT">Carburiser</strong><span data-k="aC">carbon</span></div>
+<div><strong>CaSi</strong><span data-k="aCa">final deoxidation and control of alumina-related defects</span></div>
+</div>
+
+<div class="step-head"><span class="step-label">03.2 · <span data-k="enExL">Illustrative example</span></span><h3 data-k="alExT">One heat, step by step</h3><p data-k="alExB">A fictional 90-tonne heat. Alloy contents are typical commercial values; recoveries are assumed for illustration.</p></div>
+<div class="card card-wide example">
+<table>
+<thead><tr><th data-k="tStep">Step</th><th data-k="tNeed">Element needed</th><th data-k="tAlloy">Alloy · content · recovery</th><th data-k="tResult">Addition</th></tr></thead>
+<tbody>
+<tr><td data-k="r1">1 · Mn 0.50% → 0.70%</td><td>0.20% × 90 t = <b>180 kg Mn</b></td><td>FeSiMn · 74% Mn · 90%</td><td class="res">≈ 270 kg FeSiMn</td></tr>
+<tr><td data-k="r2">2 · Si brought by FeSiMn</td><td>270 kg × 16% × 70% = <b>30 kg Si</b></td><td>—</td><td class="res sub" data-k="r2r">already in the bath</td></tr>
+<tr><td data-k="r3">3 · Si 0.10% → 0.20%</td><td>90 kg − 30 kg = <b>60 kg Si</b></td><td>FeSi · 74% Si · 70%</td><td class="res">≈ 115 kg FeSi</td></tr>
+<tr><td data-k="r4">4 · C 0.10% → 0.20%</td><td>0.10% × 90 t = <b>90 kg C</b></td><td data-k="r4a">Carburiser · 94% C · 85%</td><td class="res" data-k="r4r">≈ 113 kg carburiser</td></tr>
+</tbody>
+</table>
+<p class="small-note" data-k="alExNote">Step 2 is why the order matters: calculating FeSi without the silicon already supplied by FeSiMn would overshoot the silicon target.</p>
+</div>
+
+<div class="step-head"><span class="step-label">03.3 · <span data-k="alMoreL">Beyond the calculation</span></span><h3 data-k="alMoreT">A side indicator, and a tool for operators</h3></div>
+<div class="grid grid-2 findings">
+<article><span class="f-tag" data-k="ox1Tag">Indicator</span><h4 data-k="ox1T">How oxidised was the incoming heat?</h4><p data-k="ox1">Silicon that is added but does not appear in the final bath has been consumed by oxygen. Comparing the silicon added with the silicon found gives an estimate of how oxidised each heat arrived — useful feedback for the furnace upstream.</p></article>
+<article><span class="f-tag" data-k="ox2Tag">Deployment</span><h4 data-k="ox2T">Designed as an app for operators</h4><p data-k="ox2">The operator enters the tapped weight and the arrival chemistry; the tool returns the suggested kilograms of each alloy for the target grade. Recoveries come from production data, not from fixed rules of thumb.</p></article>
+</div>
+<div class="conclusion"><span class="conclusion-label" data-k="valueL">Value</span><p data-k="alValue">Additions based on the real tapped weight and measured recoveries reduce over-alloying — an expensive habit when operators add a safety margin — and make it easier to hit the target chemistry at the first adjustment.</p></div>
+</div>
+</section>
+
+<section class="case-section" id="lime">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="caEyebrow">MODEL 3 · LADLE FURNACE SLAG</p>
+<h2><span class="section-num">04</span><span data-k="caTitle">How reactive is the lime we actually receive?</span></h2>
+<p class="lead" data-k="caLead">Lime (CaO) is added at the ladle furnace to build a basic slag of the right consistency, one that captures and permanently holds the oxides formed during deoxidation and supports refining. How much to add depends on how much of the lime is truly reactive, which the supplier’s technical sheet does not guarantee.</p>
+</header>
+
+<div class="step-head"><span class="step-label">04.1 · <span data-k="enLogicL">The logic</span></span><h3 data-k="caLogicT">Inferring reactive CaO from a temperature rise</h3><p data-k="caLogicB">This is an inverse model: the quantity of interest cannot be measured directly, so it is calculated back from one that can. When CaO reacts with water it releases heat, and the heat is proportional to the number of moles of CaO that actually react.</p></div>
+<div class="flow" role="img" aria-label="Lime model: a lime sample is mixed with water, the temperature rise gives the heat released, the reaction enthalpy converts heat into moles of reactive CaO, which are compared with the supplier's nominal content.">
+<div class="flow-col"><span class="flow-tag" data-k="fIn">Inputs</span>
+<div class="fbox"><strong data-k="caIn1">Lime sample + water</strong><small data-k="caIn1s">known masses, insulated vessel, thermometer and timer</small></div>
+<div class="fbox"><strong data-k="caIn2">Temperature rise</strong><small data-k="caIn2s">read at equal time intervals during the reaction</small></div>
+<div class="fbox"><strong data-k="caIn3">Supplier sheet</strong><small data-k="caIn3s">nominal CaO content</small></div>
+</div>
+<div class="flow-arrow" aria-hidden="true"></div>
+<div class="flow-col"><span class="flow-tag" data-k="fModel">Model</span>
+<div class="fbox fbox-core"><strong data-k="caCore">Heat → moles of reactive CaO</strong><small data-k="caCores">heat released from the temperature rise, divided by the reaction enthalpy of CaO + H₂O → Ca(OH)₂</small></div>
+</div>
+<div class="flow-arrow" aria-hidden="true"></div>
+<div class="flow-col"><span class="flow-tag" data-k="fOut">Output</span>
+<div class="fbox fbox-out"><strong data-k="caOut">Reactive share of the lime</strong><small data-k="caOuts">compared with the nominal content</small></div>
+<div class="fbox fbox-check"><strong data-k="caUse">Use</strong><small data-k="caUses">adjust lime additions to reach the slag and refining targets</small></div>
+</div>
+</div>
+<div class="equation"><span class="eq-label" data-k="eqLabel">Key relation</span>
+<p class="eq">n<sub>CaO, reactive</sub> = (m<sub>water</sub> · c<sub>w</sub> · ΔT) ÷ |ΔH<sub>r</sub>|</p>
+<p class="eq-note" data-k="caEqNote">CaO + H₂O → Ca(OH)₂ releases about 65 kJ per mole · m<sub>water</sub> · c<sub>w</sub> · ΔT = heat absorbed by the water · in a real test the heat capacity of the vessel and the losses are calibrated</p>
+</div>
+
+<div class="step-head"><span class="step-label">04.2 · <span data-k="enExL">Illustrative example</span></span><h3 data-k="caExT">A 50 g sample in 500 g of water</h3><p data-k="caExB">Textbook values, losses ignored. The supplier states 92% CaO.</p></div>
+<div class="card card-wide example">
+<table>
+<thead><tr><th data-k="tStep">Step</th><th data-k="caTh2">Calculation</th><th data-k="caTh3">Result</th></tr></thead>
+<tbody>
+<tr><td data-k="ca1">1 · Nominal CaO</td><td>50 g × 92% = 46 g ÷ 56 g/mol</td><td class="res" data-k="ca1r">0.82 mol</td></tr>
+<tr><td data-k="ca2">2 · Expected temperature rise</td><td>0.82 mol × 65 kJ ÷ (500 g × 4.18 J/g°C)</td><td class="res">≈ 25.6 °C</td></tr>
+<tr><td data-k="ca3">3 · Measured temperature rise</td><td>—</td><td class="res">22.0 °C</td></tr>
+<tr><td data-k="ca4">4 · Reactive CaO</td><td>500 g × 4.18 × 22 ÷ 65 kJ/mol = 0.71 mol × 56 g/mol</td><td class="res" data-k="ca4r">≈ 39.6 g · 79%</td></tr>
+</tbody>
+</table>
+<p class="small-note" data-k="caExNote">Only about 86% of the nominal CaO reacts. If additions are based on the nominal value, the slag gets less reactive lime than planned.</p>
+</div>
+<div class="grid grid-2 findings">
+<article><span class="f-tag" data-k="caF1Tag">Supplier check</span><h4 data-k="caF1T">A cheap test against the technical sheet</h4><p data-k="caF1">The test needs only water, a thermometer, a timer and a balance, so it can be run on each delivery. The final temperature rise gives the reactive CaO; the temperature-time curve shows how fast the lime reacts.</p></article>
+<article><span class="f-tag" data-k="caF2Tag">Process use</span><h4 data-k="caF2T">Lime dosed on reactive content</h4><p data-k="caF2">Knowing the reactive share lets operators scale the lime addition so the slag still reaches the basicity and consistency needed for refining, instead of compensating by habit.</p></article>
+</div>
+</div>
+</section>
+
+<section class="case-section" id="lessons">
+<div class="rail">
+<header class="section-head">
+<p class="eyebrow" data-k="leEyebrow">WHAT CONNECTS THE MODELS</p>
+<h2><span class="section-num">05</span><span data-k="leTitle">Lessons that carry over to any data project</span></h2>
+</header>
+<div class="grid grid-3 takeaway-cards">
+<article class="seg-neutral"><span>01</span><p data-k="le1">A systematic gap between model and reality is information: it tells you which piece of physics — or which variable — is missing.</p></article>
+<article class="seg-neutral"><span>02</span><p data-k="le2">Model quality is capped by input quality. Knowing which inputs are declared rather than measured is part of the analysis.</p></article>
+<article class="seg-neutral"><span>03</span><p data-k="le3">A model is useful when someone can act on it: a comparison of charge mixes, or a number of kilograms an operator can trust.</p></article>
+</div>
+</div>
+</section>
+</main>
+
+
+
+
+<footer><span>Silvia De Sio</span><small>DATA ANALYTICS · SCIENTIFIC THINKING · BUSINESS IMPACT</small><a data-i18n="backTop" href="#top">Back to top</a></footer>
+<script>
+(function(){
+ const copy={en:{"heroEyebrow": "INDUSTRIAL ANALYTICS · MODELS FOR INDUSTRY", "heroTitle": "Physics-based models<br/>for an electric-arc-furnace steel plant", "heroRole": "Process Technologist · Pittini Group · 2023–2026", "heroBody": "In steelmaking, many daily decisions — which scrap to charge, how much alloy to add — rest on experience and rules of thumb. I built models from first principles (heat and mass balances), applied them to production data, compared estimates with what actually happened, and refined them where the evidence showed a gap.", "meta1": "Heat &amp; mass balances", "meta2": "Excel modelling", "meta3": "Validation on process data", "meta4": "Operator decision support", "meta5": "Inverse modelling", "navApproach": "Approach", "navEnergy": "Energy model", "navAlloy": "Alloy additions", "navLime": "Lime reactivity", "navLearn": "Lessons", "apEyebrow": "HOW THE MODELS WERE BUILT", "apTitle": "One method, applied to different process questions", "apLead": "Each model follows the same cycle: describe the process with physics, feed it real process inputs, compare its estimates with measured results, and use the deviations to find what the model is missing.", "cy1T": "Physics first", "cy1": "Heat and mass balances define what the result should be, given the inputs.", "cy2T": "Real inputs", "cy2": "Charge mix, tapped weight and chemistry come from the process records of each heat.", "cy3T": "Estimate vs actual", "cy3": "Estimates are compared with measured energy or final chemistry, overall and heat by heat.", "cy4T": "Refine on evidence", "cy4": "Systematic gaps point to missing physics; isolated outliers point to process anomalies.", "discLabel": "About the data on this page", "disc": "Production data from the plant are confidential, so this page describes the logic, assumptions and validation approach of each model. All numerical examples use round textbook values and are illustrative only.", "enEyebrow": "MODEL 1 · ELECTRIC ARC FURNACE", "enTitle": "How much energy will a given charge mix need?", "enLead": "Scrap types differ in composition, density and how wet they arrive. The goal was to estimate the electrical energy a charge mix would require before charging it, so that mixes could be compared and optimised.", "enLogicL": "The logic", "enLogicT": "From charge mix to estimated energy", "fIn": "Inputs", "enIn1": "Charge mix", "enIn1s": "tonnes of each scrap type, pig iron and HBI", "enIn2": "Average composition", "enIn2s": "of every scrap type and material", "enIn3": "Water", "enIn3s": "moisture carried in with the charge", "fModel": "Model", "enCore": "Heat balance", "enCores": "energy to heat, melt and superheat each material to tapping temperature, plus energy to heat and evaporate the water", "fOut": "Output", "enOut": "Estimated kWh per tonne", "enOuts": "for any candidate charge mix", "enChk": "Check", "enChks": "compared with measured consumption", "eqLabel": "Key relation", "enEqNote": "m<sub>i</sub> = tonnes of material i · h<sub>i</sub> = energy to bring one tonne of it from ambient to liquid at tapping temperature, from its composition · m<sub>water</sub> = water in the charge · L<sub>vap</sub> = latent heat of evaporation", "enExL": "Illustrative example", "enExT": "Why water matters", "enExB": "Heating water from 25 °C to 100 °C and evaporating it takes about 2.6 MJ per kg — roughly 0.7 kWh. Steam leaving the furnace hotter only adds to this.", "w1L": "1 t of water", "w2L": "1% moisture · 100 t charge", "w3L": "3% moisture · wet season", "enExNote": "Textbook values, illustrative. A wet charge can add tens of kWh per tonne — enough to make two otherwise identical charge mixes look very different.", "enValL": "Validation", "enValT": "What the comparison with real heats showed", "fd1Tag": "Systematic gap", "fd1T": "Estimates ran about 50 kWh per tonne low", "fd1": "The gap was consistent across heats, which pointed to missing physics rather than noise: the balance did not yet include heat lost through the furnace walls, roof, cooling water and off-gas.", "fd2Tag": "Hidden variable", "fd2T": "Moisture changes with the season", "fd2": "Water content is not measured per heat. Wet periods raise consumption in a way the charge mix alone cannot explain.", "fd3Tag": "Data limitation", "fd3T": "The charge mix is declared, not weighed", "fd3": "Process records indicate which scrap types were charged, but the weight of each type is not checked heat by heat. Part of the scatter comes from the inputs, not the model.", "nextL": "Next refinement", "enNext": "Add a heat-loss term calibrated on the systematic gap, and estimate an average moisture by season — or from weather forecasts — so the model reflects real operating conditions. Its purpose stays the same: compare candidate charge mixes on expected energy before charging them.", "alEyebrow": "MODEL 2 · LADLE FURNACE", "alTitle": "How much of each alloy does this heat need?", "alLead": "At the ladle furnace, operators adjust the chemistry of each heat to the grade specification. The model calculates the exact kilograms of each alloy from the tapped weight and the chemistry measured on arrival, using the real recovery of each alloy rather than a rule of thumb.", "alLogicT": "From arrival chemistry to suggested additions", "alIn1": "Tapped weight", "alIn1s": "actual steel in the ladle", "alIn2": "Arrival chemistry", "alIn2s": "Mn, Si, C measured at the ladle furnace", "alIn3": "Target grade", "alIn3s": "chemistry required by the specification", "alCore": "Mass balance per element", "alCores": "element needed ÷ (element content of the alloy × real recovery), solved in sequence because FeSiMn also adds silicon", "alOut": "Suggested kg per alloy", "carb": "carburiser", "alChks": "final chemistry vs target, and vs what operators actually added", "alEqNote": "W<sub>tap</sub> = tapped weight · %X = content of element X (Mn, Si or C) · x<sub>alloy</sub> = share of X in the alloy · η<sub>X</sub> = real recovery: the fraction of the added element that actually ends up in the steel", "aMn": "manganese (and some silicon)", "aSi": "the remaining silicon", "carbT": "Carburiser", "aC": "carbon", "aCa": "final deoxidation and control of alumina-related defects", "alExT": "One heat, step by step", "alExB": "A fictional 90-tonne heat. Alloy contents are typical commercial values; recoveries are assumed for illustration.", "tStep": "Step", "tNeed": "Element needed", "tAlloy": "Alloy · content · recovery", "tResult": "Addition", "r1": "1 · Mn 0.50% → 0.70%", "r2": "2 · Si brought by FeSiMn", "r2r": "already in the bath", "r3": "3 · Si 0.10% → 0.20%", "r4": "4 · C 0.10% → 0.20%", "r4a": "Carburiser · 94% C · 85%", "r4r": "≈ 113 kg carburiser", "alExNote": "Step 2 is why the order matters: calculating FeSi without the silicon already supplied by FeSiMn would overshoot the silicon target.", "alMoreL": "Beyond the calculation", "alMoreT": "A side indicator, and a tool for operators", "ox1Tag": "Indicator", "ox1T": "How oxidised was the incoming heat?", "ox1": "Silicon that is added but does not appear in the final bath has been consumed by oxygen. Comparing the silicon added with the silicon found gives an estimate of how oxidised each heat arrived — useful feedback for the furnace upstream.", "ox2Tag": "Deployment", "ox2T": "Designed as an app for operators", "ox2": "The operator enters the tapped weight and the arrival chemistry; the tool returns the suggested kilograms of each alloy for the target grade. Recoveries come from production data, not from fixed rules of thumb.", "valueL": "Value", "alValue": "Additions based on the real tapped weight and measured recoveries reduce over-alloying — an expensive habit when operators add a safety margin — and make it easier to hit the target chemistry at the first adjustment.", "caEyebrow": "MODEL 3 · LADLE FURNACE SLAG", "caTitle": "How reactive is the lime we actually receive?", "caLead": "Lime (CaO) is added at the ladle furnace to build a basic slag of the right consistency, one that captures and permanently holds the oxides formed during deoxidation and supports refining. How much to add depends on how much of the lime is truly reactive, which the supplier’s technical sheet does not guarantee.", "caLogicT": "Inferring reactive CaO from a temperature rise", "caLogicB": "This is an inverse model: the quantity of interest cannot be measured directly, so it is calculated back from one that can. When CaO reacts with water it releases heat, and the heat is proportional to the number of moles of CaO that actually react.", "caIn1": "Lime sample + water", "caIn1s": "known masses, insulated vessel, thermometer and timer", "caIn2": "Temperature rise", "caIn2s": "read at equal time intervals during the reaction", "caIn3": "Supplier sheet", "caIn3s": "nominal CaO content", "caCore": "Heat → moles of reactive CaO", "caCores": "heat released from the temperature rise, divided by the reaction enthalpy of CaO + H₂O → Ca(OH)₂", "caOut": "Reactive share of the lime", "caOuts": "compared with the nominal content", "caUse": "Use", "caUses": "adjust lime additions to reach the slag and refining targets", "caEqNote": "CaO + H₂O → Ca(OH)₂ releases about 65 kJ per mole · m<sub>water</sub> · c<sub>w</sub> · ΔT = heat absorbed by the water · in a real test the heat capacity of the vessel and the losses are calibrated", "caExT": "A 50 g sample in 500 g of water", "caExB": "Textbook values, losses ignored. The supplier states 92% CaO.", "caTh2": "Calculation", "caTh3": "Result", "ca1": "1 · Nominal CaO", "ca1r": "0.82 mol", "ca2": "2 · Expected temperature rise", "ca3": "3 · Measured temperature rise", "ca4": "4 · Reactive CaO", "ca4r": "≈ 39.6 g · 79%", "caExNote": "Only about 86% of the nominal CaO reacts. If additions are based on the nominal value, the slag gets less reactive lime than planned.", "caF1Tag": "Supplier check", "caF1T": "A cheap test against the technical sheet", "caF1": "The test needs only water, a thermometer, a timer and a balance, so it can be run on each delivery. The final temperature rise gives the reactive CaO; the temperature-time curve shows how fast the lime reacts.", "caF2Tag": "Process use", "caF2T": "Lime dosed on reactive content", "caF2": "Knowing the reactive share lets operators scale the lime addition so the slag still reaches the basicity and consistency needed for refining, instead of compensating by habit.", "leEyebrow": "WHAT CONNECTS THE MODELS", "leTitle": "Lessons that carry over to any data project", "le1": "A systematic gap between model and reality is information: it tells you which piece of physics — or which variable — is missing.", "le2": "Model quality is capped by input quality. Knowing which inputs are declared rather than measured is part of the analysis.", "le3": "A model is useful when someone can act on it: a comparison of charge mixes, or a number of kilograms an operator can trust."},it:{"heroEyebrow": "INDUSTRIAL ANALYTICS · MODELLI PER L’INDUSTRIA", "heroTitle": "Modelli basati sulla fisica<br/>per un’acciaieria a forno elettrico", "heroRole": "Process Technologist · Pittini Group · 2023–2026", "heroBody": "In acciaieria molte decisioni quotidiane — quale rottame caricare, quanta lega aggiungere — si basano sull’esperienza e su regole pratiche. Ho costruito modelli a partire dai principi primi (bilanci di energia e di massa), li ho applicati ai dati di produzione, ho confrontato le stime con ciò che accadeva davvero e li ho affinati dove le evidenze mostravano uno scarto.", "meta1": "Bilanci di energia e di massa", "meta2": "Modellazione in Excel", "meta3": "Validazione sui dati di processo", "meta4": "Supporto alle decisioni degli operatori", "navApproach": "Approccio", "navEnergy": "Modello energetico", "navAlloy": "Aggiunte di leghe", "navLearn": "Lezioni", "apEyebrow": "COME SONO STATI COSTRUITI I MODELLI", "apTitle": "Un unico metodo, applicato a diverse domande di processo", "apLead": "Ogni modello segue lo stesso ciclo: descrivere il processo con la fisica, alimentarlo con input reali, confrontare le stime con i risultati misurati e usare gli scarti per capire cosa manca al modello.", "cy1T": "Prima la fisica", "cy1": "I bilanci di energia e di massa definiscono quale dovrebbe essere il risultato, dati gli input.", "cy2T": "Input reali", "cy2": "Mix di carica, peso spillato e chimica provengono dai dati di processo di ogni colata.", "cy3T": "Stima e realtà", "cy3": "Le stime vengono confrontate con l’energia misurata o con la chimica finale, nel complesso e colata per colata.", "cy4T": "Affinare sulle evidenze", "cy4": "Gli scarti sistematici indicano fisica mancante; gli outlier isolati indicano anomalie di processo.", "discLabel": "I dati in questa pagina", "disc": "I dati di produzione dello stabilimento sono riservati, quindi questa pagina descrive la logica, le ipotesi e l’approccio di validazione di ciascun modello. Tutti gli esempi numerici usano valori tipici da manuale e sono solo illustrativi.", "enEyebrow": "MODELLO 1 · FORNO ELETTRICO AD ARCO", "enTitle": "Quanta energia richiederà un certo mix di carica?", "enLead": "I tipi di rottame differiscono per composizione, densità e umidità. L’obiettivo era stimare l’energia elettrica necessaria a un mix di carica prima di caricarlo, per poter confrontare e ottimizzare i mix.", "enLogicL": "La logica", "enLogicT": "Dal mix di carica all’energia stimata", "fIn": "Input", "fModel": "Modello", "fOut": "Output", "enIn1": "Mix di carica", "enIn1s": "tonnellate di ogni tipo di rottame, ghisa e HBI", "enIn2": "Composizione media", "enIn2s": "di ogni tipo di rottame e materiale", "enIn3": "Acqua", "enIn3s": "umidità portata dalla carica", "enCore": "Bilancio energetico", "enCores": "energia per riscaldare, fondere e surriscaldare ogni materiale fino alla temperatura di spillaggio, più l’energia per riscaldare ed evaporare l’acqua", "enOut": "kWh per tonnellata stimati", "enOuts": "per qualsiasi mix di carica", "enChk": "Verifica", "enChks": "confronto con il consumo misurato", "eqLabel": "Relazione chiave", "enEqNote": "m<sub>i</sub> = tonnellate del materiale i · h<sub>i</sub> = energia per portare una tonnellata del materiale da temperatura ambiente a liquido alla temperatura di spillaggio, in base alla sua composizione · m<sub>water</sub> = acqua nella carica · L<sub>vap</sub> = calore latente di evaporazione", "enExL": "Esempio illustrativo", "enExT": "Perché l’acqua conta", "enExB": "Riscaldare l’acqua da 25 °C a 100 °C ed evaporarla richiede circa 2,6 MJ per kg — circa 0,7 kWh. Il vapore che esce dal forno a temperatura più alta aggiunge ulteriore energia.", "w1L": "1 t di acqua", "w2L": "1% di umidità · carica di 100 t", "w3L": "3% di umidità · stagione umida", "enExNote": "Valori da manuale, illustrativi. Una carica bagnata può aggiungere decine di kWh per tonnellata — abbastanza da far sembrare molto diversi due mix altrimenti identici.", "enValL": "Validazione", "enValT": "Cosa ha mostrato il confronto con le colate reali", "fd1Tag": "Scarto sistematico", "fd1T": "Le stime erano circa 50 kWh per tonnellata più basse", "fd1": "Lo scarto era costante tra le colate: indicava fisica mancante, non rumore. Il bilancio non includeva ancora il calore disperso da pareti, volta, acqua di raffreddamento e fumi.", "fd2Tag": "Variabile nascosta", "fd2T": "L’umidità cambia con le stagioni", "fd2": "Il contenuto d’acqua non viene misurato per ogni colata. I periodi umidi aumentano i consumi in un modo che il solo mix di carica non spiega.", "fd3Tag": "Limite dei dati", "fd3T": "Il mix di carica è dichiarato, non pesato", "fd3": "I dati di processo indicano quali tipi di rottame sono stati caricati, ma il peso di ciascun tipo non è verificato colata per colata. Parte della dispersione viene dagli input, non dal modello.", "nextL": "Prossimo affinamento", "enNext": "Aggiungere un termine di dispersione termica calibrato sullo scarto sistematico e stimare un’umidità media per stagione — o dalle previsioni meteo — così che il modello rifletta le condizioni operative reali. Lo scopo resta lo stesso: confrontare i mix di carica in base all’energia attesa prima di caricarli.", "alEyebrow": "MODELLO 2 · FORNO SIVIERA", "alTitle": "Quanta lega serve a questa colata?", "alLead": "Al forno siviera gli operatori correggono la chimica di ogni colata secondo la specifica del grado. Il modello calcola i chilogrammi esatti di ogni lega a partire dal peso spillato e dalla chimica misurata all’arrivo, usando la resa reale di ciascuna lega invece di una regola pratica.", "alLogicT": "Dalla chimica di arrivo alle aggiunte suggerite", "alIn1": "Peso spillato", "alIn1s": "acciaio effettivamente in siviera", "alIn2": "Chimica di arrivo", "alIn2s": "Mn, Si, C misurati al forno siviera", "alIn3": "Grado obiettivo", "alIn3s": "chimica richiesta dalla specifica", "alCore": "Bilancio di massa per elemento", "alCores": "elemento necessario ÷ (contenuto dell’elemento nella lega × resa reale), risolto in sequenza perché il FeSiMn apporta anche silicio", "alOut": "kg suggeriti per lega", "carb": "carburante", "alChks": "chimica finale rispetto all’obiettivo e a quanto aggiunto davvero dagli operatori", "alEqNote": "W<sub>tap</sub> = peso spillato · %X = contenuto dell’elemento X (Mn, Si o C) · x<sub>alloy</sub> = quota di X nella lega · η<sub>X</sub> = resa reale: la frazione dell’elemento aggiunto che finisce davvero nell’acciaio", "aMn": "manganese (e un po’ di silicio)", "aSi": "il silicio restante", "carbT": "Carburante", "aC": "carbonio", "aCa": "disossidazione finale e controllo dei difetti legati all’allumina", "alExT": "Una colata, passo dopo passo", "alExB": "Una colata fittizia di 90 tonnellate. I contenuti delle leghe sono valori commerciali tipici; le rese sono ipotizzate a scopo illustrativo.", "tStep": "Passo", "tNeed": "Elemento necessario", "tAlloy": "Lega · contenuto · resa", "tResult": "Aggiunta", "r1": "1 · Mn 0,50% → 0,70%", "r2": "2 · Si apportato dal FeSiMn", "r2r": "già nel bagno", "r3": "3 · Si 0,10% → 0,20%", "r4": "4 · C 0,10% → 0,20%", "r4a": "Carburante · 94% C · 85%", "r4r": "≈ 113 kg di carburante", "alExNote": "Il passo 2 spiega perché l’ordine conta: calcolare il FeSi senza considerare il silicio già portato dal FeSiMn farebbe superare l’obiettivo di silicio.", "alMoreL": "Oltre il calcolo", "alMoreT": "Un indicatore in più e uno strumento per gli operatori", "ox1Tag": "Indicatore", "ox1T": "Quanto era ossidata la colata in arrivo?", "ox1": "Il silicio aggiunto che non compare nel bagno finale è stato consumato dall’ossigeno. Confrontare il silicio aggiunto con quello ritrovato stima quanto ogni colata arrivasse ossidata — un riscontro utile per il forno a monte.", "ox2Tag": "Messa in uso", "ox2T": "Pensato come app per gli operatori", "ox2": "L’operatore inserisce il peso spillato e la chimica di arrivo; lo strumento restituisce i chilogrammi suggeriti di ogni lega per il grado obiettivo. Le rese derivano dai dati di produzione, non da regole pratiche fisse.", "valueL": "Valore", "alValue": "Aggiunte basate sul peso spillato reale e sulle rese misurate riducono il sovra-legamento — un’abitudine costosa quando gli operatori aggiungono un margine di sicurezza — e rendono più facile centrare la chimica obiettivo alla prima correzione.", "leEyebrow": "COSA ACCOMUNA I MODELLI", "leTitle": "Lezioni valide per qualsiasi progetto sui dati", "le1": "Uno scarto sistematico tra modello e realtà è un’informazione: indica quale parte della fisica — o quale variabile — manca.", "le2": "La qualità di un modello è limitata dalla qualità degli input. Sapere quali input sono dichiarati e non misurati fa parte dell’analisi.", "le3": "Un modello è utile quando qualcuno può agire in base a esso: un confronto tra mix di carica, o un numero di chilogrammi di cui un operatore si può fidare.", "navLime": "Reattività della calce", "meta5": "Modellazione inversa", "caEyebrow": "MODELLO 3 · SCORIA AL FORNO SIVIERA", "caTitle": "Quanto è reattiva la calce che riceviamo davvero?", "caLead": "La calce (CaO) viene aggiunta al forno siviera per formare una scoria basica della giusta consistenza, che catturi e trattenga in modo permanente gli ossidi prodotti dalla disossidazione e sostenga l’affinazione. Quanta aggiungerne dipende da quanta calce è davvero reattiva, cosa che la scheda tecnica del fornitore non garantisce.", "caLogicT": "Ricavare la CaO reattiva da un aumento di temperatura", "caLogicB": "È un modello inverso: la grandezza di interesse non si misura direttamente, quindi la si ricava da una che si può misurare. Quando la CaO reagisce con l’acqua libera calore, e il calore è proporzionale al numero di moli di CaO che reagiscono davvero.", "caIn1": "Campione di calce + acqua", "caIn1s": "masse note, recipiente isolato, termometro e timer", "caIn2": "Aumento di temperatura", "caIn2s": "letto a intervalli di tempo regolari durante la reazione", "caIn3": "Scheda del fornitore", "caIn3s": "contenuto nominale di CaO", "caCore": "Calore → moli di CaO reattiva", "caCores": "calore liberato ricavato dall’aumento di temperatura, diviso per l’entalpia di reazione di CaO + H₂O → Ca(OH)₂", "caOut": "Quota reattiva della calce", "caOuts": "confrontata con il contenuto nominale", "caUse": "Utilizzo", "caUses": "regolare le aggiunte di calce per raggiungere gli obiettivi di scoria e affinazione", "caEqNote": "CaO + H₂O → Ca(OH)₂ libera circa 65 kJ per mole · m<sub>water</sub> · c<sub>w</sub> · ΔT = calore assorbito dall’acqua · in una prova reale si calibrano la capacità termica del recipiente e le dispersioni", "caExT": "Un campione di 50 g in 500 g d’acqua", "caExB": "Valori da manuale, dispersioni ignorate. Il fornitore dichiara il 92% di CaO.", "caTh2": "Calcolo", "ca1": "1 · CaO nominale", "ca1r": "0,82 mol", "ca2": "2 · Aumento di temperatura atteso", "ca3": "3 · Aumento di temperatura misurato", "ca4": "4 · CaO reattiva", "ca4r": "≈ 39,6 g · 79%", "caExNote": "Solo circa l’86% della CaO nominale reagisce. Se le aggiunte si basano sul valore nominale, la scoria riceve meno calce reattiva del previsto.", "caF1Tag": "Verifica del fornitore", "caF1T": "Una prova economica rispetto alla scheda tecnica", "caF1": "La prova richiede solo acqua, un termometro, un timer e una bilancia, quindi si può eseguire a ogni fornitura. L’aumento finale di temperatura dà la CaO reattiva; la curva temperatura-tempo mostra quanto velocemente reagisce la calce.", "caF2Tag": "Uso in processo", "caF2T": "Calce dosata sul contenuto reattivo", "caF2": "Conoscere la quota reattiva permette agli operatori di proporzionare l’aggiunta di calce perché la scoria raggiunga comunque la basicità e la consistenza necessarie all’affinazione, invece di compensare per abitudine.", "caTh3": "Risultato"}}; const nav={"en": {"navHome": "Home", "navAbout": "About", "navProjects": "Projects", "navContact": "Contacts", "backTop": "Back to top"}, "it": {"navHome": "Home", "navAbout": "Chi sono", "navProjects": "Progetti", "navContact": "Contatti", "backTop": "Torna all'inizio ↑"}};
+ function setLang(lang){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=copy[lang][el.dataset.k]; if(v!==undefined) el.innerHTML=v;});
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=nav[lang][el.dataset.i18n]; if(v!==undefined) el.innerHTML=v;});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  try{localStorage.setItem('portfolio-language',lang)}catch(e){}
+ }
+ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+ let saved='en'; try{saved=localStorage.getItem('portfolio-language')||'en'}catch(e){}
+ setLang(saved==='it'?'it':'en');
+})();
+</script>
+</body>
+</html>

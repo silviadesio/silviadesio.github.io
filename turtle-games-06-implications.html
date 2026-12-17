@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Turtle Games analytical deep dive — Business Implications."/>
+<title>Turtle Games — Business Implications | Silvia De Sio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/><link href="turtle-games.css" rel="stylesheet"/>
+<style>
+html{scroll-behavior:smooth}
+.single-deep-hero{max-width:1180px;margin:0 auto;padding:44px 5% 28px}
+.single-deep-hero .eyebrow{color:var(--coral);margin:30px 0 12px}
+.single-deep-hero h1{font:600 clamp(38px,4.4vw,60px)/1.08 'Playfair Display',serif;color:var(--cream);margin:0 0 12px}
+.single-deep-hero>p:last-child{max-width:780px;color:rgba(245,238,227,.78);font-size:16px;line-height:1.65}
+.single-deep-content{max-width:1180px;margin:0 auto;padding:0 5% 45px}
+.single-deep-content .case-section{margin-top:0}
+.deep-page-nav{max-width:1180px;margin:20px auto 65px;padding:20px 5%;border-top:1px solid rgba(211,177,105,.35);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.deep-page-nav a{color:#e6c77f;text-decoration:none;font:500 12px 'DM Mono',monospace}
+.deep-page-nav a:hover{color:var(--coral)}
+@media(max-width:700px){.single-deep-hero{padding-top:30px}.deep-page-nav{margin-bottom:40px}}
+</style>
+</head>
+<body class="case-study-page" id="top">
+<header class="topbar"><a class="brand" href="index.html#home">Silvia De Sio</a><nav aria-label="Main navigation"><a data-i18n="navHome" href="index.html#home">Home</a><a data-i18n="navAbout" href="index.html#about">About</a><a class="active" data-i18n="navProjects" href="index.html#projects">Projects</a><a data-i18n="navContact" href="index.html#contact">Contacts</a></nav><div class="language"><button class="active" data-lang="en">EN</button><span>|</span><button data-lang="it">IT</button></div></header>
+<main>
+<section class="single-deep-hero">
+      <a class="back-link" href="turtle-games-overview.html" data-en="← Analytical overview" data-it="← Panoramica del percorso">← Analytical overview</a>
+      <p class="eyebrow" data-en="ANALYTICAL DEEP DIVE · 06 / 06" data-it="APPROFONDIMENTO ANALITICO · 06 / 06">ANALYTICAL DEEP DIVE · 06 / 06</p>
+      <h1 data-page-en="Business Implications" data-page-it="Implicazioni per il business">Business Implications</h1>
+      <p data-page-en="Risultati, ipotesi operative e prossimi passi" data-page-it="Findings, practical hypotheses and next steps">Risultati, ipotesi operative e prossimi passi</p>
+    </section>
+<div class="single-deep-content"><section class="case-section takeaways-section" data-step="06" id="takeaways"><div><p class="eyebrow" data-i18n="takeawaysEyebrow">TURN FINDINGS INTO ACTION</p><h2 data-i18n="takeawaysTitle" data-step="06">What should the business investigate, test and measure next?</h2><p data-i18n="takeawaysIntro">The analysis produces two complementary outputs: a predictive view of Loyalty Points and five customer segments. Together they support targeted hypotheses — not proof of sales uplift. Transaction and campaign data would be needed to test impact.</p></div><div class="findings-synthesis">
+<div><span class="micro-label" data-i18n="driverSummaryLabel">PREDICTIVE SIGNAL</span><h3 data-i18n="driverSummaryTitle">Spending Score first, Remuneration second</h3><p data-i18n="driverSummaryBody">The pruned tree first splits on Spending Score and then uses Remuneration thresholds to refine the estimated Loyalty Points. Age contributes little to the fitted tree.</p></div>
+<div><span class="micro-label" data-i18n="segmentSummaryLabel">CUSTOMER STRUCTURE</span><h3 data-i18n="segmentSummaryTitle">Five groups, five different engagement contexts</h3><p data-i18n="segmentSummaryBody">Core is the largest population; Premium has the highest average point accumulation; Under-Engaged, Budget-Conscious and Emerging High-Value show different combinations of capacity, spending and points.</p></div>
+</div>
+<div class="takeaway-list">
+<button class="takeaway-action" data-action="premium"><b>01</b><span data-i18n="takeaway1">Retain and recognise customers who already show high engagement.</span><i>＋</i></button>
+<button class="takeaway-action" data-action="under"><b>02</b><span data-i18n="takeaway2">Investigate why customers with high financial capacity show low spending engagement.</span><i>＋</i></button>
+<button class="takeaway-action" data-action="emerging"><b>03</b><span data-i18n="takeaway3">Understand what motivates high spending among customers with lower remuneration.</span><i>＋</i></button>
+<button class="takeaway-action" data-action="test"><b>04</b><span data-i18n="takeaway4">Use campaign and transaction data to test whether differentiated actions improve outcomes.</span><i>＋</i></button>
+</div>
+<dialog class="action-dialog" id="actionDialog"><button aria-label="Close" class="dialog-close">×</button><p class="eyebrow" id="dialogEyebrow">PRACTICAL EXAMPLE</p><h3 id="dialogTitle"></h3><div id="dialogBody"></div></dialog><p class="scope-note" data-i18n="finalCaveat">These are analytical hypotheses, not proven campaign effects. Transaction-level sales, campaign exposure and response data would be needed to measure commercial impact.</p><div class="section-conclusion"><h3 class="section-conclusion-title" data-i18n="mainTakeaway">Key takeaway</h3><p> The strongest next step is to connect customer, transaction, campaign and review-theme data. That would allow the business to test whether targeted actions improve engagement and sales, rather than infer impact from proxy indicators.</p></div></section></div>
+<dialog class="action-dialog" id="actionDialog"><button aria-label="Close" class="dialog-close">×</button><p class="eyebrow" id="dialogEyebrow">PRACTICAL EXAMPLE</p><h3 id="dialogTitle"></h3><div id="dialogBody"></div></dialog>
+<nav class="deep-page-nav" aria-label="Adjacent analytical questions"><a class="deep-page-prev" href="turtle-games-05-reviews.html">← Customer Voice & NLP</a><a class="deep-page-next" href="turtle-games-overview.html">Back to analytical overview →</a></nav>
+</main>
+<footer><span>Silvia De Sio</span><small>DATA ANALYTICS · SCIENTIFIC THINKING · BUSINESS IMPACT</small><a data-i18n="backTop" href="#top">Back to top</a></footer>
+<script src="turtle-games.js"></script>
+<script>
+(function(){
+ const els=document.querySelectorAll('[data-page-en][data-page-it]');
+ const buttons=document.querySelectorAll('[data-lang]');
+ function sync(){
+  let lang=document.documentElement.lang==='it'?'it':'en';
+  els.forEach(el=>el.textContent=el.getAttribute('data-page-'+lang));
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));
+ sync();
+})();
+</script>
+</body></html>

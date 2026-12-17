@@ -1,0 +1,202 @@
+/* Unified single-page system — shared 1440px content grid and Elbow/Silhouette chart language */
+:root{--page-max:1440px;--page-gutter:max(24px, calc((100vw - var(--page-max))/2));--chart-bg:#062b22;--chart-grid:#315748;--chart-blue:#3189c8;--chart-text:#f3f0e8;--chart-muted:#b7c8bd}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+.case-study-page main{width:100%;overflow:clip}
+/* One common left and right edge for every page section */
+.case-hero,.case-section,.case-nav,.case-footer{padding-left:var(--page-gutter)!important;padding-right:var(--page-gutter)!important}
+.case-hero{padding-top:48px!important;padding-bottom:52px!important}
+.case-hero .hero-inner,.case-section>* ,.case-footer>*{max-width:100%;margin-left:0;margin-right:0}
+.case-hero .hero-inner{width:100%;max-width:var(--page-max);margin-inline:auto}
+.case-section{width:100%;padding-top:58px!important;padding-bottom:58px!important}
+.case-nav{justify-content:center;gap:clamp(18px,2.4vw,36px);min-height:56px}
+.case-section .section-heading,.case-section .section-lead,.case-section>h2,.case-section>.eyebrow{max-width:100%;width:100%}
+.case-section .section-heading{margin-bottom:28px}
+.case-section .section-heading h2,.case-section>h2{max-width:1180px}
+.case-section p{max-width:100%}
+/* Consistent chart containers: no white mats, oversized empty cards or narrow centred plots */
+.research-figure,.distribution-item,.chart-panel,.segment-visual,.simple-predictor-chart{min-width:0;background:rgba(7,49,38,.34)!important;border:1px solid rgba(166,199,178,.22)!important;border-radius:2px;box-shadow:none!important}
+.research-figure{padding:18px 20px!important;margin:0;display:flex;flex-direction:column;align-items:stretch}
+.research-figure img,.distribution-item img,.simple-predictor-chart img,.segment-visual img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;background:transparent!important;border:0!important;box-shadow:none!important;margin:10px auto 0}
+.research-figure img{max-height: min(54vh,500px)}
+.research-figure.wide img{max-height:min(58vh,540px)}
+.research-figure figcaption,.distribution-item figcaption{max-width:100%;margin-top:12px;color:var(--chart-muted);font-size:13px;line-height:1.6}
+.research-figure h4,.distribution-item h4{margin:0 0 8px;font-size:19px}
+.figure-question,.question-line{max-width:100%;font-size:14px;line-height:1.55}
+.chart-axis-labels{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(166,199,178,.2);padding-top:7px;margin-top:8px;color:#a9c0b3;font:11px 'DM Mono',monospace}
+/* Exploratory distributions: same card width and chart height */
+.distribution-pair,.distribution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.distribution-grid.predictor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.distribution-grid.target-grid{grid-template-columns:minmax(0,1fr)}
+.distribution-item{padding:18px!important;display:flex;flex-direction:column}
+.distribution-item img{height:clamp(210px,23vw,310px);object-fit:contain}
+.distribution-item figcaption{margin-top:auto;padding-top:12px}
+/* Three simple regressions share one high-resolution, consistently styled figure */
+.simple-predictor-composite{display:block;width:100%;height:auto;max-height:min(48vh,440px);object-fit:contain;background:transparent!important;margin:12px 0 18px}
+.simple-predictor-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.simple-predictor-chart{padding:16px!important;display:grid;grid-template-columns:1fr auto;align-content:start;gap:8px 14px}
+.simple-predictor-chart h4{grid-column:1/-1;margin:0;font:500 18px var(--serif)}
+.simple-predictor-chart .chart-axis-labels{grid-column:1/-1}
+.r2-callout{display:flex;align-items:baseline;gap:8px;color:#ff947c;font-family:var(--serif)}
+.r2-callout span,.r2-callout strong{font-size:26px!important;line-height:1;font-weight:500}
+.simple-fit-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px;align-items:stretch;margin-top:22px}
+.simple-fit-grid .research-figure img{max-height:min(48vh,430px)}
+.simple-fit-grid .evidence-copy{display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+/* Model diagnostics and importance panels */
+.diagnostic-grid,.importance-grid,.cluster-diagnostics-grid,.nlp-visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.diagnostic-grid .research-figure img,.importance-grid .research-figure img,.nlp-visual-grid .research-figure img{height:clamp(250px,28vw,390px);max-height:390px;object-fit:contain}
+.importance-grid .research-figure img{height:clamp(230px,24vw,330px)}
+.model-quadrants{display:grid;grid-template-columns:1fr;gap:20px}
+.model-quadrant{min-width:0}
+.model-quadrant>.story-block{width:100%;max-width:100%}
+.model-quadrant .story-block{padding:24px!important}
+.model-quadrant summary{padding:18px 20px!important}
+.tree-explanation{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:24px;align-items:start}
+.tree-flow-wrap{min-width:0}
+.decision-tree-figure img{max-height:min(64vh,620px)!important}
+/* Segmentation: Elbow and Silhouette are the chart-style reference */
+.cluster-diagnostics-grid .research-figure img{height:clamp(220px,25vw,330px);max-height:330px}
+.cluster-hero-figure img{width:100%;max-height:min(58vh,560px);object-fit:contain}
+.original-cluster-visual>img{max-height:min(58vh,560px);object-fit:contain}
+.cluster-legend{justify-content:flex-start;gap:10px 22px}
+.segment-main-grid,.segment-highlight{grid-template-columns:minmax(0,1fr)!important}
+/* NLP charts: matched two-column panels */
+.nlp-visual-grid .research-figure{height:100%}
+.nlp-visual-grid .research-figure img{height:clamp(260px,28vw,390px)}
+.nlp-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+/* Tables, text and conclusions use the same shared grid, not narrow centred columns */
+.story-block,.model-comparison-after,.model-comparison,.cluster-reading,.review-examples,.findings-synthesis,.takeaways-grid{width:100%;max-width:100%}
+.story-block>p,.story-block>h3,.evidence-copy,.tree-driver-copy{max-width:100%}
+.model-comparison-after{margin-top:24px}
+/* Remove image treatment inherited from earlier iterations */
+.case-section img{border-radius:0}
+.chart-white{background:transparent!important}
+/* Responsive behaviour */
+@media(max-width:1050px){
+ .distribution-grid.predictor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tree-explanation{grid-template-columns:1fr}
+ .simple-fit-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ :root{--page-gutter:20px}
+ .case-hero{padding-top:34px!important;padding-bottom:38px!important}
+ .case-section{padding-top:42px!important;padding-bottom:42px!important}
+ .distribution-pair,.distribution-grid,.distribution-grid.predictor-grid,.diagnostic-grid,.importance-grid,.cluster-diagnostics-grid,.nlp-visual-grid,.nlp-method-grid{grid-template-columns:1fr}
+ .simple-predictor-evidence{grid-template-columns:1fr}
+ .simple-predictor-chart{grid-template-columns:1fr auto}
+ .distribution-item img{height:auto;max-height:360px}
+ .research-figure img,.diagnostic-grid .research-figure img,.importance-grid .research-figure img,.nlp-visual-grid .research-figure img{height:auto;max-height:380px}
+ .simple-predictor-composite{max-height:none}
+ .case-nav{justify-content:flex-start}
+}
+
+/* V182 — hard layout reset: one 1440px content grid, two chart scales, no narrow inherited columns */
+:root{--page-max:1440px;--page-gutter:clamp(24px,calc((100vw - 1440px)/2),180px);--plot-bg:#062b22;--plot-grid:#315748;--plot-blue:#3189c8;--plot-text:#f3f0e8;--plot-muted:#b7c8bd}
+body.case-study-page{overflow-x:hidden}
+.case-study-page main{width:100%!important;max-width:none!important;margin:0!important}
+.case-study-page .case-hero,.case-study-page .case-section,.case-study-page .case-footer{width:100%!important;max-width:none!important;padding-left:var(--page-gutter)!important;padding-right:var(--page-gutter)!important}
+.case-study-page .case-hero>.hero-inner,.case-study-page .case-hero .hero-inner{width:100%!important;max-width:var(--page-max)!important;margin-inline:auto!important}
+.case-study-page .case-section>*{width:100%;max-width:var(--page-max)!important;margin-left:auto!important;margin-right:auto!important}
+.case-study-page .case-section .section-heading,.case-study-page .case-section>.section-heading{max-width:var(--page-max)!important}
+.case-study-page .case-section p,.case-study-page .story-block p,.case-study-page figcaption{max-width:none!important}
+/* Two fixed visual scales: full-width single charts and equal half-width paired charts */
+.case-study-page .research-figure,.case-study-page .distribution-item,.case-study-page .chart-panel{min-width:0!important;min-height:0!important;background:rgba(7,49,38,.34)!important;border:1px solid rgba(166,199,178,.24)!important;border-radius:2px!important;box-shadow:none!important;overflow:hidden}
+.case-study-page .research-figure img,.case-study-page .distribution-item img,.case-study-page .segment-visual img{display:block!important;width:100%!important;height:clamp(300px,34vw,480px)!important;max-height:480px!important;object-fit:contain!important;object-position:center!important;background:var(--plot-bg)!important;border:0!important;margin:12px auto!important}
+.case-study-page .research-figure.wide img,.case-study-page .cluster-hero-figure img,.case-study-page .decision-tree-figure img{height:clamp(380px,42vw,600px)!important;max-height:600px!important}
+.case-study-page .distribution-grid.predictor-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important}
+.case-study-page .distribution-pair{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
+.case-study-page .distribution-grid.target-grid{grid-template-columns:minmax(0,1fr)!important}
+.case-study-page .distribution-grid.target-grid .distribution-item{width:100%!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:34px!important;align-items:center!important}
+.case-study-page .distribution-grid.target-grid .distribution-item h4,.case-study-page .distribution-grid.target-grid .distribution-item .question-line,.case-study-page .distribution-grid.target-grid .distribution-item figcaption{grid-column:1}
+.case-study-page .distribution-grid.target-grid .distribution-item img{grid-column:2;grid-row:1/4;height:clamp(300px,32vw,440px)!important}
+.case-study-page .heatmap-insight-layout{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr)!important;gap:28px!important;align-items:center!important;width:100%!important}
+.case-study-page .heatmap-figure img{height:clamp(420px,42vw,590px)!important;max-height:590px!important}
+.case-study-page .heatmap-image-wrap{position:relative!important}
+.case-study-page .heat-ring{display:none!important}
+.case-study-page .heatmap-callouts{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
+.case-study-page .simple-predictor-plots{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;width:100%!important}
+.case-study-page .simple-predictor-plot{margin:0!important;padding:16px!important;border:1px solid rgba(166,199,178,.24)!important;background:rgba(7,49,38,.34)!important;min-width:0!important}
+.case-study-page .simple-predictor-plot h4{margin:0!important;font:500 20px var(--serif)!important}
+.case-study-page .simple-predictor-plot img{width:100%!important;height:clamp(280px,28vw,390px)!important;max-height:390px!important;object-fit:contain!important;background:var(--plot-bg)!important}
+.case-study-page .simple-predictor-plot .r2-callout{display:flex!important;justify-content:flex-start!important;align-items:baseline!important;gap:8px!important;padding-top:10px!important;border-top:1px solid rgba(166,199,178,.2)!important}
+.case-study-page .simple-predictor-evidence{display:none!important}
+.case-study-page .diagnostic-grid,.case-study-page .importance-grid,.case-study-page .cluster-diagnostics-grid,.case-study-page .nlp-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;align-items:stretch!important}
+.case-study-page .diagnostic-grid .research-figure img,.case-study-page .importance-grid .research-figure img,.case-study-page .nlp-visual-grid .research-figure img,.case-study-page .cluster-diagnostics-grid .research-figure img{height:clamp(300px,32vw,460px)!important;max-height:460px!important}
+.case-study-page .decision-tree-figure img{height:clamp(420px,45vw,640px)!important;max-height:640px!important}
+.case-study-page .tree-explanation{grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr)!important;gap:28px!important}
+.case-study-page .cluster-hero-figure img{height:clamp(440px,46vw,650px)!important;max-height:650px!important}
+.case-study-page .cluster-diagnostics-grid .research-figure img{height:clamp(300px,32vw,440px)!important}
+.case-study-page .nlp-visual-grid .research-figure img{height:clamp(300px,32vw,440px)!important}
+.case-study-page .research-figure figcaption,.case-study-page .distribution-item figcaption{font-size:14px!important;line-height:1.6!important;color:var(--plot-muted)!important}
+.case-study-page .model-quadrants,.case-study-page .model-quadrant,.case-study-page .model-quadrant>.story-block{width:100%!important;max-width:100%!important}
+.case-study-page .model-quadrant>.story-block{padding:26px!important}
+.case-study-page .model-quadrant summary{width:100%!important}
+@media(max-width:900px){
+ :root{--page-gutter:24px}
+ .case-study-page .distribution-grid.predictor-grid,.case-study-page .simple-predictor-plots{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .case-study-page .heatmap-insight-layout,.case-study-page .tree-explanation{grid-template-columns:1fr!important}
+}
+@media(max-width:640px){
+ :root{--page-gutter:18px}
+ .case-study-page .distribution-grid.predictor-grid,.case-study-page .distribution-pair,.case-study-page .simple-predictor-plots,.case-study-page .diagnostic-grid,.case-study-page .importance-grid,.case-study-page .cluster-diagnostics-grid,.case-study-page .nlp-visual-grid{grid-template-columns:1fr!important}
+ .case-study-page .distribution-grid.target-grid .distribution-item{display:flex!important;flex-direction:column!important}
+ .case-study-page .distribution-grid.target-grid .distribution-item img{height:auto!important;max-height:420px!important}
+ .case-study-page .research-figure img,.case-study-page .distribution-item img,.case-study-page .simple-predictor-plot img{height:auto!important;max-height:420px!important}
+}
+
+
+/* =====================================================================
+   v188 — ALLINEAMENTO DEI CONTENUTI (pagina Turtle Games)
+   Regola unica: tutto parte dallo stesso bordo sinistro del contenuto,
+   e dentro ogni card testo, immagini e didascalie condividono la stessa
+   rientranza (16px). Se aggiungi nuove sezioni, riusa queste convenzioni.
+   (I selettori "body#top …" servono a vincere sulle vecchie regole !important
+   di turtle-games.css, che hanno specificità alta.)
+   ===================================================================== */
+
+/* 1 · Hero: stesso contenitore delle sezioni (prima partiva 78px più a sinistra) */
+body#top .case-hero{padding-left:0!important;padding-right:0!important}
+body#top .case-hero .hero-inner{
+  width:min(1236px,calc(100% - 64px))!important;max-width:1236px!important;
+  margin-left:auto!important;margin-right:auto!important;
+}
+@media(max-width:900px){body#top .case-hero .hero-inner{width:calc(100% - 48px)!important}}
+@media(max-width:620px){body#top .case-hero .hero-inner{width:calc(100% - 32px)!important}}
+/* 2 · Titoli: allineati a sinistra come il testo che li segue (prima centrati da margin:auto) */
+body#top :is(#challenge,#data,#models,#segments,#reviews,#takeaways) :is(h2,h3){
+  margin-left:0!important;margin-right:0!important;text-align:left!important;
+}
+
+/* 3 · Card dei grafici: UN solo padding laterale (20px) per tutte le card;
+       i figli (titoli, domande, didascalie, immagini, assi) non hanno margini/padding propri,
+       quindi partono tutti dallo stesso bordo sinistro e finiscono sullo stesso bordo destro */
+body#top :is(#data,#models,#segments,#reviews) :is(.research-figure,.distribution-item,.wide-evidence,.heatmap-figure,.simple-predictor-plot){
+  padding-left:20px!important;padding-right:20px!important;box-sizing:border-box!important;
+}
+body#top :is(#data,#models,#segments,#reviews) :is(.research-figure,.distribution-item,.wide-evidence,.heatmap-figure,.simple-predictor-plot)>:is(h3,h4,p:not(.figure-conclusion),figcaption,.figure-kicker,.evidence-label,.question-line,.figure-question,.r2-callout){
+  margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;width:auto!important;max-width:100%!important;
+}
+body#top :is(#data,#models,#segments,#reviews) :is(.research-figure,.distribution-item,.wide-evidence,.heatmap-figure,.simple-predictor-plot)>:is(img,.chart-axis-key,.cluster-legend,.cluster-answer,.heatmap-image-wrap,.figure-conclusion){
+  margin-left:0!important;margin-right:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+}
+body#top :is(#data,#models,#segments,#reviews) .tree-optimisation-note{margin-left:0!important}
+
+/* 4 · Le tre card dei predittori semplici: righe condivise (titolo / grafico / assi / R²)
+       così i valori R² stanno sulla stessa linea e i grafici hanno la stessa dimensione */
+body#top #models .simple-predictor-plots{align-items:stretch!important;row-gap:0!important}
+body#top #models .simple-predictor-plots>.simple-predictor-plot{
+  display:grid!important;grid-template-rows:subgrid!important;grid-row:span 4!important;
+  row-gap:0!important;align-content:start;
+}
+body#top #models .simple-predictor-plot>img{
+  width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:contain!important;align-self:center;
+}
+
+/* 5 · Card affiancate dei dati (Gender/Education, Age/Remuneration/Spending Score):
+       titolo, domanda, grafico e didascalia su righe condivise → i grafici iniziano alla stessa altezza */
+body#top #data :is(.predictor-grid,.distribution-pair){row-gap:0!important;align-items:stretch!important}
+body#top #data :is(.predictor-grid,.distribution-pair)>.distribution-item{
+  display:grid!important;grid-template-rows:subgrid!important;grid-row:span 4!important;row-gap:0!important;
+}
+/* didascalie sempre allineate a sinistra */
+body#top :is(#data,#models,#segments,#reviews) :is(.research-figure,.distribution-item,.wide-evidence,.heatmap-figure)>figcaption{text-align:left!important}

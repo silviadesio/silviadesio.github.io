@@ -1,0 +1,67 @@
+/* Industrial Analytics case study — components on top of turtle-case.css */
+
+/* method cycle */
+.cycle{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);counter-reset:c}
+.cycle li{position:relative;padding:22px;background:var(--card);border:1px solid var(--card-line);border-top:3px solid var(--coral);border-radius:4px}
+.cycle li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--coral);font-size:20px}
+.cycle span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font:600 13px var(--mono)}
+.cycle strong{display:block;margin:12px 0 6px;font:600 18px/1.3 var(--sans)}
+.cycle p{font-size:15px;line-height:1.6;color:var(--text-2)}
+
+/* flow diagram */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1.05fr) 48px minmax(0,1fr);align-items:center;padding:28px;background:var(--card);border:1px solid var(--card-line);border-radius:4px}
+.flow-col{display:grid;gap:12px}
+.flow-tag{font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.fbox{padding:14px 16px;border-radius:6px;background:#0f3c31;border:1px solid rgba(190,214,199,.28)}
+.fbox strong{display:block;font:600 16.5px/1.3 var(--sans);color:var(--text)}
+.fbox small{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--text-2)}
+.fbox-core{padding:24px 22px;background:#123f33;border:2px solid var(--coral)}
+.fbox-core strong{font-size:19px;color:var(--coral)}
+.fbox-core small{font-size:15px}
+.fbox-out{background:rgba(255,109,74,.12);border:2px solid var(--coral)}
+.fbox-check{border-style:dashed}
+.flow-arrow{height:2px;background:var(--coral);position:relative;margin:0 6px}
+.flow-arrow::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left:9px solid var(--coral)}
+
+/* equation */
+.equation{margin-top:var(--gap);padding:22px 26px;background:var(--soft);border:1px solid var(--card-line);border-left:4px solid var(--coral);border-radius:0 4px 4px 0}
+.eq-label{display:block;font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+.eq{font:500 22px/1.5 var(--serif);color:var(--text)}
+.eq sub{font-size:.62em}
+.eq-note{margin-top:10px!important;font-size:14.5px;line-height:1.65;color:var(--text-2)}
+.eq-note sub{font-size:.75em}
+
+/* findings */
+.findings article{padding:22px;background:var(--card);border:1px solid var(--card-line);border-radius:4px}
+.f-tag{display:inline-block;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+.findings h4{font:600 18px/1.35 var(--sans);margin-bottom:8px!important}
+.findings p{font-size:15px;line-height:1.65;color:var(--text-2)}
+
+/* alloy roles */
+.alloys{margin-top:var(--gap)}
+.alloys>div{padding:16px 18px;background:var(--card);border:1px solid var(--card-line);border-radius:4px}
+.alloys strong{display:block;font:500 20px var(--serif);color:var(--coral)}
+.alloys span{display:block;margin-top:4px;font-size:14.5px;color:var(--text-2)}
+
+/* worked example */
+.example table{width:100%;border-collapse:collapse;font-size:16px}
+.example th,.example td{padding:14px;text-align:left;border-bottom:1px solid var(--line)}
+.example thead th{font:500 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);border-bottom:1px solid var(--card-line)}
+.example td{color:var(--text-2)}
+.example td:first-child{color:var(--text);font-weight:600}
+.example b{color:var(--text);font-weight:600}
+.example .res{font:600 17px var(--mono);color:var(--coral);white-space:nowrap}
+.example .res.sub{font:500 14px var(--sans);color:var(--text-3)}
+
+@media (max-width:1100px){
+  .cycle{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cycle li::after{display:none}
+  .flow{grid-template-columns:1fr;row-gap:12px}
+  .flow-arrow{width:2px;height:24px;margin:0 auto}
+  .flow-arrow::after{right:auto;left:50%;top:auto;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top:9px solid var(--coral)}
+}
+@media (max-width:760px){
+  .cycle{grid-template-columns:1fr}
+  .example table{font-size:14px}
+  .example th:nth-child(3),.example td:nth-child(3){display:none}
+}
