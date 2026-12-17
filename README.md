@@ -1,28 +1,34 @@
-# Silvia De Sio — Data Analytics Portfolio
+## Hi, I'm Silvia 👋
 
-Personal portfolio website, bilingual (English / Italian), static HTML, CSS and JavaScript. No build step: open `index.html` in a browser.
+**Data Analyst · PhD in Physics**
 
-## Pages
+I turn complex data into models and indicators that people can act on. Ten years of quantitative modelling in research labs, then process analytics in steel manufacturing, now focused on data analytics for business and industry.
 
-| Page | Content |
-|---|---|
-| `index.html` | Home: profile, approach, selected work, contacts, CV download |
-| `turtle-games.html` | 01 · Customer analytics — regression, clustering and review sentiment for a retailer |
-| `industrial-analytics.html` | 02 · Models for industry — physics-based energy, alloy and lime models (method only, no plant data) |
-| `dashboards.html` | 03 · Decision support — project-governance dashboard with rules computed in Python |
-| `dashboards/governance-demo.html` | Interactive static version of the dashboard (synthetic data, Italian interface) |
+🌐 **Portfolio:** [silviadesio.github.io](https://silviadesio.github.io)  
+💼 **LinkedIn:** [silvia-de-sio-phd](https://www.linkedin.com/in/silvia-de-sio-phd/)  
+✉️ **E-mail:** silvia.desio.work@gmail.com
 
-## Structure
+---
 
-- `styles.css`, `script.js` — shared layout and the EN/IT language switch (choice stored in the browser)
-- `turtle-case.css`, `industrial.css`, `dashboards.css` — case-study pages
-- `assets/` — images, charts, CV
-- `chart-sources/` — scripts and data used to generate the Turtle Games charts and validation
+### Selected work
 
-## Data
+| | Project | What it shows |
+|---|---|---|
+| 01 | [**Customer analytics — Turtle Games**](https://silviadesio.github.io/turtle-games.html) | Regression, K-means segmentation and review sentiment, with a model validation that goes beyond the headline accuracy |
+| 02 | [**Models for industry**](https://silviadesio.github.io/industrial-analytics.html) | Physics-based models for an electric-arc-furnace plant: energy, alloy additions, lime reactivity |
+| 03 | [**Project-governance dashboard**](https://silviadesio.github.io/dashboards.html) | KPIs and control rules computed in Python (FastAPI, SQLite, tests), visualised in JavaScript · [live demo](https://silviadesio.github.io/dashboards/governance-demo.html) |
 
-All data shown are either public course data (Turtle Games), illustrative textbook values (industrial models) or synthetic (dashboard). No confidential company data are included.
+### Toolbox
 
-## Publishing
+**Analysis:** Python (Pandas, NumPy, Scikit-learn) · R · SQL · Snowflake  
+**Modelling:** regression · classification · clustering · statistical process monitoring · physics-based models  
+**Visualisation:** Tableau · Matplotlib · Seaborn · Excel  
+**Building:** FastAPI · Streamlit · Git
 
-The site is static and can be hosted on GitHub Pages: push the folder to a repository and enable Pages on the main branch (root folder).
+### Background
+
+- 🎓 **LSE** Data Analytics Career Accelerator — completed with Distinction (2026)
+- 🏭 **Process Technologist**, Pittini Group — predictive and optimisation models for steelmaking (2023–2026)
+- 🔬 **Research Scientist**, PhD & postdoc — Forschungszentrum Jülich and other European institutes (2012–2023)
+
+🗣️ Italian · English · German · Portuguese
