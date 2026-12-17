@@ -65,3 +65,7 @@
   .example table{font-size:14px}
   .example th:nth-child(3),.example td:nth-child(3){display:none}
 }
+
+/* process monitoring chart */
+.mon-chart{grid-row:auto;display:block;padding:18px 18px 20px}
+.mon-chart img{display:block;width:100%;height:auto}
